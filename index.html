@@ -224,6 +224,12 @@ input,textarea,select{
  font-size:18px;
  font-weight:800;
 }
+.section h4{
+ margin:0 0 8px;
+ color:var(--gold2);
+ font-size:15px;
+ font-weight:800;
+}
 .back{
  display:inline-flex;
  align-items:center;
@@ -500,6 +506,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
  box-shadow:0 10px 24px rgba(0,0,0,.4);
 }
 
+.best-badge{
+ display:inline-block;
+ margin-top:8px;
+ padding:5px 10px;
+ border-radius:999px;
+ background:rgba(105,214,160,.14);
+ border:1px solid rgba(105,214,160,.45);
+ color:var(--green);
+ font-size:12px;
+ font-weight:800;
+}
+
 footer{
  text-align:center;
  color:#6c7584;
@@ -509,8 +527,8 @@ footer{
 }
 
 @media(min-width:540px){
- .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .tile{min-height:138px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tile{min-height:132px}
  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
  .summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
@@ -541,7 +559,7 @@ footer{
 <div class="hero">
  <small>WELCOME TO YOUR SMART SPACE</small>
  <h2 data-i18n="welcome">Hola, bienvenido 👋</h2>
- <p data-i18n="heroDesc">Herramientas prácticas para traducción, voz, documentos y control mensual de horas con imagen limpia para WhatsApp.</p>
+ <p data-i18n="heroDesc">Herramientas prácticas para traducción, voz, documentos, precios y control mensual de horas con imagen limpia para WhatsApp.</p>
 </div>
 
 <div class="grid" id="home">
@@ -560,6 +578,10 @@ footer{
  <button class="tile" onclick="show('scan')">
   <div class="ico">📷</div>
   <div><b data-i18n="tileScan">Leer Documentos</b><span data-i18n="tileScanSub">Foto a texto extraído</span></div>
+ </button>
+ <button class="tile" onclick="show('prices')">
+  <div class="ico">💱</div>
+  <div><b data-i18n="tilePrices">Divisas y Precios</b><span data-i18n="tilePricesSub">Cambio rápido y comparar ofertas</span></div>
  </button>
 </div>
 
@@ -672,6 +694,80 @@ footer{
  </div>
 </section>
 
+<!-- DIVISAS Y PRECIOS -->
+<section class="section" id="prices">
+ <div class="card">
+  <div class="section-head">
+   <h3 data-i18n="secCurrency">💱 Conversor de Divisas</h3>
+   <button class="back" onclick="home()"><span class="back-arrow">↻</span><span data-i18n="back">Volver</span></button>
+  </div>
+
+  <div class="row">
+   <div>
+    <label data-i18n="lblAmount">Cantidad</label>
+    <input type="number" id="fxAmount" value="100" min="0" step="any" oninput="calcCurrency()">
+   </div>
+   <div>
+    <label data-i18n="lblFromCur">De moneda</label>
+    <select id="fxFrom" onchange="calcCurrency()">
+     <option value="EUR">EUR (€)</option>
+     <option value="MAD">MAD</option>
+     <option value="USD">USD ($)</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="row">
+   <div>
+    <label data-i18n="lblRateEurMad">1 EUR = ? MAD</label>
+    <input type="number" id="rateEurMad" value="10.80" min="0.01" step="0.01" oninput="saveFxRates()">
+   </div>
+   <div>
+    <label data-i18n="lblRateEurUsd">1 EUR = ? USD</label>
+    <input type="number" id="rateEurUsd" value="1.08" min="0.01" step="0.01" oninput="saveFxRates()">
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><small>EUR (€)</small><strong id="fxOutEur">100.00 €</strong></div>
+   <div class="stat"><small>MAD</small><strong id="fxOutMad">1080.00 MAD</strong></div>
+   <div class="stat"><small>USD ($)</small><strong id="fxOutUsd">108.00 $</strong></div>
+   <div class="stat"><small data-i18n="lblRateLabel">1 USD = ? MAD</small><strong id="fxUsdMad">10.00 MAD</strong></div>
+  </div>
+
+  <div class="hint" data-i18n="fxHint">أسعار الصرف قابلة للتعديل يدوياً وتُحفظ تلقائياً لتعمل حتى بدون إنترنت.</div>
+ </div>
+
+ <div class="card">
+  <h4 data-i18n="secCompare">⚖️ مقارنة الأثمنة والكمية</h4>
+  <div class="hint" data-i18n="cmpHint">قارن بين عرضين (مثلاً بالكيلو، اللتر، أو عدد القطع) لمعرفة الأرخص لكل وحدة.</div>
+
+  <div class="row">
+   <div>
+    <label data-i18n="lblPriceA">ثمن العرض 1</label>
+    <input type="number" id="cmpPriceA" value="12" min="0" step="any" oninput="calcCompare()">
+   </div>
+   <div>
+    <label data-i18n="lblQtyA">كمية العرض 1 (كغ / لتر / قطعة)</label>
+    <input type="number" id="cmpQtyA" value="1" min="0.0001" step="any" oninput="calcCompare()">
+   </div>
+  </div>
+
+  <div class="row">
+   <div>
+    <label data-i18n="lblPriceB">ثمن العرض 2</label>
+    <input type="number" id="cmpPriceB" value="20" min="0" step="any" oninput="calcCompare()">
+   </div>
+   <div>
+    <label data-i18n="lblQtyB">كمية العرض 2 (كغ / لتر / قطعة)</label>
+    <input type="number" id="cmpQtyB" value="2" min="0.0001" step="any" oninput="calcCompare()">
+   </div>
+  </div>
+
+  <div class="result" id="cmpOut">-</div>
+ </div>
+</section>
+
 <footer>SIMO SMART BOX · CONTROL DE JORNADA CHARAFI</footer>
 </div>
 
@@ -722,7 +818,7 @@ const I18N={
   appTitle:'Control y Herramientas',
   appSub:'Todo lo que necesitas en un toque',
   welcome:'Hola, bienvenido 👋',
-  heroDesc:'Herramientas prácticas para traducción, voz, documentos y control mensual de horas con imagen limpia para WhatsApp.',
+  heroDesc:'Herramientas prácticas para traducción, voz, documentos, precios y control mensual de horas con imagen limpia para WhatsApp.',
   tileHours:'Control de Jornada',
   tileHoursSub:'Registrar horas y guardar foto',
   tileTr:'Traducción Inteligente',
@@ -731,6 +827,8 @@ const I18N={
   tileVoiceSub:'Dictado por voz a texto',
   tileScan:'Leer Documentos',
   tileScanSub:'Foto a texto extraído',
+  tilePrices:'Divisas y Precios',
+  tilePricesSub:'Cambio rápido y comparar ofertas',
   secHours:'🕒 Control de Jornada',
   back:'Volver',
   lblDate:'Fecha',
@@ -783,6 +881,19 @@ const I18N={
   lblPhoto:'Elige una foto del documento',
   btnReadPhoto:'Extraer Texto',
   scanEmpty:'El texto extraído aparecerá aquí.',
+  secCurrency:'💱 Conversor de Divisas',
+  lblAmount:'Cantidad',
+  lblFromCur:'De moneda',
+  lblRateEurMad:'1 EUR = ? MAD',
+  lblRateEurUsd:'1 EUR = ? USD',
+  lblRateLabel:'1 USD = ? MAD',
+  fxHint:'Tipos de cambio editables y guardados automáticamente sin necesidad de internet.',
+  secCompare:'⚖️ Comparador de Precios y Cantidad',
+  cmpHint:'Compara dos opciones por precio unitario (kg, litro, unidad) para ver cuál sale más barata.',
+  lblPriceA:'Precio Opción 1',
+  lblQtyA:'Cantidad Opción 1 (kg / L / ud)',
+  lblPriceB:'Precio Opción 2',
+  lblQtyB:'Cantidad Opción 2 (kg / L / ud)',
   noRecords:'No hay registros en este mes.',
   savedMsg:'✅ Día guardado correctamente.',
   offSavedMsg:'✅ Registrado como día sin trabajo.',
@@ -804,7 +915,7 @@ const I18N={
   appTitle:'صندوق الأدوات وساعات العمل',
   appSub:'كلشي تحتاج بضغطة وحدة',
   welcome:'مرحبا بيك 👋',
-  heroDesc:'أدوات عملية للترجمة، الصوت، قراءة الوثائق وحساب ساعات الشهر كامل فصورة منظمة لواتساب.',
+  heroDesc:'أدوات عملية للترجمة، الصوت، قراءة الوثائق، مقارنة الأسعار وحساب ساعات الشهر كامل فصورة منظمة لواتساب.',
   tileHours:'ساعات الخدمة',
   tileHoursSub:'تسجيل الساعات وصورة الشهر',
   tileTr:'الترجمة الذكية',
@@ -813,6 +924,8 @@ const I18N={
   tileVoiceSub:'إملاء صوتي وتحويله لنص',
   tileScan:'قراءة الوثائق',
   tileScanSub:'استخراج النص من الصورة',
+  tilePrices:'العملات والأسعار',
+  tilePricesSub:'تحويل سريع ومقارنة العروض',
   secHours:'🕒 تسجيل ساعات الخدمة',
   back:'رجوع',
   lblDate:'التاريخ',
@@ -865,6 +978,19 @@ const I18N={
   lblPhoto:'اختار صورة الورقة أو الوثيقة',
   btnReadPhoto:'استخراج النص',
   scanEmpty:'النص المستخرج غادي يبان هنا.',
+  secCurrency:'💱 محول العملات',
+  lblAmount:'المبلغ',
+  lblFromCur:'من عملة',
+  lblRateEurMad:'1 EUR = ? MAD',
+  lblRateEurUsd:'1 EUR = ? USD',
+  lblRateLabel:'1 USD = ? MAD',
+  fxHint:'أسعار الصرف قابلة للتعديل يدوياً وتُحفظ تلقائياً لتعمل حتى بدون إنترنت.',
+  secCompare:'⚖️ مقارنة الأثمنة والكمية',
+  cmpHint:'قارن بين عرضين (مثلاً بالكيلو، اللتر، أو عدد القطع) لمعرفة الأرخص لكل وحدة.',
+  lblPriceA:'ثمن العرض 1',
+  lblQtyA:'كمية العرض 1 (كغ / لتر / قطعة)',
+  lblPriceB:'ثمن العرض 2',
+  lblQtyB:'كمية العرض 2 (كغ / لتر / قطعة)',
   noRecords:'ما كاين حتى تسجيل فهاد الشهر.',
   savedMsg:'✅ تم حفظ اليوم وترجمة الملاحظة بنجاح.',
   offSavedMsg:'✅ تم تسجيل النهار كـ "يوم بلا خدمة".',
@@ -883,6 +1009,71 @@ const I18N={
   shareImgBtn:'📤 مشاركة / حفظ الصورة لواتساب'
  }
 };
+
+function loadFxRates(){
+ $('rateEurMad').value=localStorage.getItem('simo_fx_eur_mad')||'10.80';
+ $('rateEurUsd').value=localStorage.getItem('simo_fx_eur_usd')||'1.08';
+ calcCurrency();
+ calcCompare();
+}
+
+function saveFxRates(){
+ const eurMad=Math.max(0.0001,Number($('rateEurMad').value)||10.8);
+ const eurUsd=Math.max(0.0001,Number($('rateEurUsd').value)||1.08);
+ localStorage.setItem('simo_fx_eur_mad',String(eurMad));
+ localStorage.setItem('simo_fx_eur_usd',String(eurUsd));
+ calcCurrency();
+}
+
+function calcCurrency(){
+ const amt=Math.max(0,Number($('fxAmount').value)||0);
+ const from=$('fxFrom').value||'EUR';
+ const eurMad=Math.max(0.0001,Number($('rateEurMad').value)||10.8);
+ const eurUsd=Math.max(0.0001,Number($('rateEurUsd').value)||1.08);
+ const usdMad=eurMad/eurUsd;
+
+ let eurVal=0;
+ if(from==='EUR') eurVal=amt;
+ else if(from==='MAD') eurVal=amt/eurMad;
+ else if(from==='USD') eurVal=amt/eurUsd;
+
+ const madVal=eurVal*eurMad;
+ const usdVal=eurVal*eurUsd;
+
+ $('fxOutEur').textContent=eurVal.toFixed(2)+' €';
+ $('fxOutMad').textContent=madVal.toFixed(2)+' MAD';
+ $('fxOutUsd').textContent=usdVal.toFixed(2)+' $';
+ $('fxUsdMad').textContent=usdMad.toFixed(2)+' MAD';
+}
+
+function calcCompare(){
+ const pA=Math.max(0,Number($('cmpPriceA').value)||0);
+ const qA=Math.max(0.0001,Number($('cmpQtyA').value)||1);
+ const pB=Math.max(0,Number($('cmpPriceB').value)||0);
+ const qB=Math.max(0.0001,Number($('cmpQtyB').value)||1);
+
+ const unitA=pA/qA;
+ const unitB=pB/qB;
+ const diffPct=unitA>0 && unitB>0 ? (Math.abs(unitA-unitB)/Math.max(unitA,unitB))*100 : 0;
+
+ if(currentLang==='ar'){
+  let winner='العرضان متساويان في ثمن الوحدة';
+  if(unitA<unitB) winner=`العرض 1 أرخص بحوالي ${diffPct.toFixed(1)}%`;
+  else if(unitB<unitA) winner=`العرض 2 أرخص بحوالي ${diffPct.toFixed(1)}%`;
+  $('cmpOut').textContent=
+   `ثمن الوحدة (العرض 1): ${unitA.toFixed(2)}\n`+
+   `ثمن الوحدة (العرض 2): ${unitB.toFixed(2)}\n`+
+   `النتيجة: ${winner}`;
+ }else{
+  let winner='Ambas opciones tienen el mismo precio unitario';
+  if(unitA<unitB) winner=`Opción 1 más barata (~${diffPct.toFixed(1)}%)`;
+  else if(unitB<unitA) winner=`Opción 2 más barata (~${diffPct.toFixed(1)}%)`;
+  $('cmpOut').textContent=
+   `Precio unitario (Opción 1): ${unitA.toFixed(2)}\n`+
+   `Precio unitario (Opción 2): ${unitB.toFixed(2)}\n`+
+   `Resultado: ${winner}`;
+ }
+}
 
 function getMonthStats(logs){
  let regularMin=0, extraMin=0, workedDays=0, offDays=0;
@@ -1113,6 +1304,8 @@ async function setLang(lang){
 
  updateSaveButtonLabel();
  renderLogs();
+ calcCurrency();
+ calcCompare();
  if($('photoPreview').innerHTML.trim()){
   generateTableImage();
  }
@@ -1313,6 +1506,8 @@ function exportBackup(){
   exportedAt:new Date().toISOString(),
   rate:Number(localStorage.getItem('simo_rate')||0),
   currency:localStorage.getItem('simo_curr')||'€',
+  fxEurMad:Number(localStorage.getItem('simo_fx_eur_mad')||10.8),
+  fxEurUsd:Number(localStorage.getItem('simo_fx_eur_usd')||1.08),
   logs:getLogs()
  };
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
@@ -1341,7 +1536,10 @@ function importBackup(event){
    setLogs(importedLogs);
    if(parsed.rate!==undefined)localStorage.setItem('simo_rate',String(Math.max(0,Number(parsed.rate)||0)));
    if(parsed.currency)localStorage.setItem('simo_curr',String(parsed.currency));
+   if(parsed.fxEurMad!==undefined)localStorage.setItem('simo_fx_eur_mad',String(Math.max(0.0001,Number(parsed.fxEurMad)||10.8)));
+   if(parsed.fxEurUsd!==undefined)localStorage.setItem('simo_fx_eur_usd',String(Math.max(0.0001,Number(parsed.fxEurUsd)||1.08)));
    loadRateSettings();
+   loadFxRates();
    updateSaveButtonLabel();
    renderLogs();
    alert(I18N[currentLang].importedMsg);
@@ -1631,6 +1829,7 @@ function copy(id){
 }
 
 loadRateSettings();
+loadFxRates();
 setLang(currentLang);
 updateSaveButtonLabel();
 </script>
