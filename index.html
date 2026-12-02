@@ -218,7 +218,7 @@ body{
 .back{
  display:inline-flex;
  align-items:center;
- gap:6px;
+ gap:7px;
  background:#222936;
  border:1px solid #394252;
  color:#f0f2f5;
@@ -231,8 +231,13 @@ body{
 }
 .back-arrow{
  color:var(--gold2);
- font-size:14px;
+ font-size:16px;
  line-height:1;
+ display:inline-block;
+ transition:transform .3s ease;
+}
+.back:active .back-arrow{
+ transform:rotate(360deg);
 }
 
 label{
@@ -516,7 +521,7 @@ footer{
  <div class="card">
   <div class="section-head">
    <h3 data-i18n="secHours">🕒 Control de Jornada</h3>
-   <button class="back" onclick="home()"><span class="back-arrow">←</span><span data-i18n="back">Volver</span></button>
+   <button class="back" onclick="home()"><span class="back-arrow">↻</span><span data-i18n="back">Volver</span></button>
   </div>
   <label data-i18n="lblDate">Fecha</label>
   <input type="date" id="workDate" onchange="syncEditingState()">
@@ -563,7 +568,7 @@ footer{
 <!-- TRADUCCION -->
 <section class="section" id="translate">
  <div class="card">
-  <div class="section-head"><h3 data-i18n="secTr">🌍 Traducción Inteligente</h3><button class="back" onclick="home()"><span class="back-arrow">←</span><span data-i18n="back">Volver</span></button></div>
+  <div class="section-head"><h3 data-i18n="secTr">🌍 Traducción Inteligente</h3><button class="back" onclick="home()"><span class="back-arrow">↻</span><span data-i18n="back">Volver</span></button></div>
   <label data-i18n="lblTrIn">Texto a traducir</label><textarea id="trIn" data-i18n-ph="phTr" placeholder="Escribe el texto aquí..."></textarea>
   <div class="row">
    <div><label data-i18n="lblFrom">De</label><select id="trFrom"><option value="auto">Auto</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
@@ -578,7 +583,7 @@ footer{
 <!-- VOZ -->
 <section class="section" id="voice">
  <div class="card">
-  <div class="section-head"><h3 data-i18n="secVoice">🎙️ Voz a Texto</h3><button class="back" onclick="home()"><span class="back-arrow">←</span><span data-i18n="back">Volver</span></button></div>
+  <div class="section-head"><h3 data-i18n="secVoice">🎙️ Voz a Texto</h3><button class="back" onclick="home()"><span class="back-arrow">↻</span><span data-i18n="back">Volver</span></button></div>
   <label data-i18n="lblVoiceLang">Idioma</label><select id="voiceLang"><option value="es-ES">Español</option><option value="ar-MA">العربية (المغرب)</option><option value="fr-FR">Français</option><option value="en-US">English</option></select>
   <textarea id="voiceText" data-i18n-ph="phVoice" placeholder="Lo que digas aparecerá aquí..."></textarea>
   <div class="row"><button class="btn" onclick="startVoice()" data-i18n="btnStartVoice">🎤 Empezar</button><button class="btn secondary" onclick="stopVoice()" data-i18n="btnStopVoice">Parar</button></div>
@@ -590,7 +595,7 @@ footer{
 <!-- SCAN -->
 <section class="section" id="scan">
  <div class="card">
-  <div class="section-head"><h3 data-i18n="secScan">📷 Leer Documentos</h3><button class="back" onclick="home()"><span class="back-arrow">←</span><span data-i18n="back">Volver</span></button></div>
+  <div class="section-head"><h3 data-i18n="secScan">📷 Leer Documentos</h3><button class="back" onclick="home()"><span class="back-arrow">↻</span><span data-i18n="back">Volver</span></button></div>
   <label data-i18n="lblPhoto">Elige una foto del documento</label><input id="photo" type="file" accept="image/*" capture="environment">
   <button class="btn" onclick="readPhoto()" data-i18n="btnReadPhoto">Extraer Texto</button>
   <div class="result" id="scanOut" data-i18n="scanEmpty">El texto extraído aparecerá aquí.</div>
@@ -854,7 +859,7 @@ async function setLang(lang){
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('.back-arrow').forEach(el=>{
-  el.textContent=lang==='ar'?'→':'←';
+  el.textContent='↻';
  });
  $('btnES').classList.toggle('active',lang==='es');
  $('btnAR').classList.toggle('active',lang==='ar');
