@@ -9,66 +9,403 @@
 <meta name="apple-mobile-web-app-title" content="SIMO SMART BOX">
 <title>SIMO SMART BOX</title>
 <style>
-:root{--bg:#090b10;--panel:#141821;--panel2:#1a202b;--gold:#e4c477;--gold2:#f6dfa0;--muted:#a5adba;--line:#2b303b;--green:#69d6a0;--off:#f0a85a}
+:root{
+ --bg:#090b10;
+ --panel:#121722;
+ --panel2:#181e2c;
+ --gold:#e4c477;
+ --gold2:#f6dfa0;
+ --muted:#a5adba;
+ --line:#282f3e;
+ --green:#69d6a0;
+ --off:#f0a85a;
+ --danger:#e06c75;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#1b2030 0,#090b10 52%);color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
-.app{max-width:680px;margin:auto}
-.top{padding:22px 4px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.brand{font-size:11px;letter-spacing:2.5px;color:var(--gold);font-weight:800}
-.title{font-size:24px;font-weight:900;margin-top:5px}
-.sub{color:var(--muted);font-size:12px;margin-top:4px}
-.top-right{display:flex;align-items:center;gap:8px}
-.lang-switch{display:flex;border:1px solid #55482d;border-radius:12px;overflow:hidden;background:#14171f}
-.lang-btn{border:0;background:transparent;color:var(--muted);padding:8px 11px;font-weight:800;font-size:12px;cursor:pointer}
-.lang-btn.active{background:linear-gradient(120deg,#d4b366,#f2dda0);color:#17130a}
-.clock{border:1px solid #55482d;border-radius:12px;padding:8px 11px;color:var(--gold2);font-weight:800;font-size:13px;background:#171711}
-.hero{border:1px solid #665536;border-radius:22px;padding:18px;background:linear-gradient(125deg,#282313,#171a22 60%,#111722);box-shadow:0 12px 35px #0008;margin-bottom:17px}
-.hero small{color:var(--gold2);letter-spacing:1px}
-.hero h2{margin:7px 0;font-size:20px}
-.hero p{margin:0;color:#c2c5cc;font-size:13px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tile{background:linear-gradient(145deg,#1b202b,#11151d);border:1px solid var(--line);border-radius:18px;padding:16px 14px;text-align:start;min-height:130px;color:white;cursor:pointer;transition:.15s}
-.tile:active{transform:scale(.98);border-color:var(--gold)}
-.ico{font-size:25px;margin-bottom:11px}
-.tile b{display:block;font-size:15px}
-.tile span{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:5px}
-.section{display:none;margin-top:18px;background:#121720;border:1px solid var(--line);border-radius:20px;padding:16px}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#1c2334 0,#090b10 56%);
+ color:#f5f7fa;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+ min-height:100vh;
+ padding:calc(12px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+}
+.app{max-width:720px;margin:0 auto}
+
+/* Top bar */
+.top{
+ padding:12px 4px 16px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.brand{
+ font-size:11px;
+ letter-spacing:2.4px;
+ color:var(--gold);
+ font-weight:800;
+}
+.title{
+ font-size:23px;
+ font-weight:900;
+ margin-top:4px;
+ line-height:1.2;
+}
+.sub{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:4px;
+}
+.top-right{
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+.lang-switch{
+ display:flex;
+ border:1px solid #594a2d;
+ border-radius:12px;
+ overflow:hidden;
+ background:#121620;
+}
+.lang-btn{
+ border:0;
+ background:transparent;
+ color:var(--muted);
+ padding:8px 12px;
+ font-weight:800;
+ font-size:12px;
+ cursor:pointer;
+ transition:.15s;
+}
+.lang-btn.active{
+ background:linear-gradient(120deg,#d4b366,#f2dda0);
+ color:#161209;
+}
+.clock{
+ border:1px solid #594a2d;
+ border-radius:12px;
+ padding:8px 11px;
+ color:var(--gold2);
+ font-weight:800;
+ font-size:13px;
+ background:#171711;
+ white-space:nowrap;
+}
+
+/* Hero */
+.hero{
+ border:1px solid #635234;
+ border-radius:20px;
+ padding:18px;
+ background:linear-gradient(130deg,#262012 0%,#151924 58%,#10151f 100%);
+ box-shadow:0 14px 34px rgba(0,0,0,.45);
+ margin-bottom:16px;
+}
+.hero small{
+ color:var(--gold2);
+ letter-spacing:1.2px;
+ font-weight:700;
+ font-size:10px;
+ display:block;
+}
+.hero h2{
+ margin:6px 0 6px;
+ font-size:20px;
+ font-weight:800;
+}
+.hero p{
+ margin:0;
+ color:#c5cbd4;
+ font-size:13px;
+ line-height:1.65;
+}
+
+/* Home tiles */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.tile{
+ background:linear-gradient(150deg,#1a202e,#10141d);
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:16px 15px;
+ text-align:start;
+ min-height:126px;
+ color:#fff;
+ cursor:pointer;
+ transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+.tile:active{
+ transform:scale(.98);
+ border-color:var(--gold);
+}
+.ico{font-size:24px;line-height:1}
+.tile b{
+ display:block;
+ font-size:15px;
+ font-weight:800;
+ margin-top:10px;
+}
+.tile span{
+ display:block;
+ color:var(--muted);
+ font-size:11.5px;
+ line-height:1.5;
+ margin-top:4px;
+}
+
+/* Sections & Sub-cards */
+.section{
+ display:none;
+ margin-top:14px;
+}
 .section.active{display:block}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.section h3{margin:0;color:var(--gold2);font-size:18px}
-.back{background:#252b36;border:1px solid #3a414e;color:#eee;border-radius:10px;padding:8px 12px;cursor:pointer}
-label{display:block;color:#cbd0d9;font-size:12px;margin:12px 0 6px}
-input,textarea,select{width:100%;border:1px solid #353d49;background:#0b0f16;color:#fff;border-radius:12px;padding:12px;font-size:15px;outline:none}
-textarea{min-height:105px;resize:vertical;line-height:1.6}
+.card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:16px;
+ margin-bottom:14px;
+ box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:14px;
+}
+.section h3{
+ margin:0;
+ color:var(--gold2);
+ font-size:18px;
+ font-weight:800;
+}
+.back{
+ background:#222936;
+ border:1px solid #394252;
+ color:#f0f2f5;
+ border-radius:11px;
+ padding:8px 13px;
+ font-size:12.5px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+label{
+ display:block;
+ color:#cfd5de;
+ font-size:12px;
+ font-weight:600;
+ margin:11px 0 6px;
+}
+input,textarea,select{
+ width:100%;
+ border:1px solid #323b4a;
+ background:#0a0e15;
+ color:#fff;
+ border-radius:12px;
+ padding:11px 12px;
+ font-size:15px;
+ outline:none;
+ transition:border-color .15s;
+}
+textarea{
+ min-height:105px;
+ resize:vertical;
+ line-height:1.6;
+}
 input:focus,textarea:focus,select:focus{border-color:var(--gold)}
-.btn{border:0;border-radius:12px;padding:12px 14px;background:linear-gradient(120deg,#d4b366,#f2dda0);color:#17130a;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer}
-.btn.secondary{background:#252d39;color:#eee;border:1px solid #3a4351}
-.btn.off{background:#2b2317;color:var(--off);border:1px solid #6a4f28}
-.btn.green{background:linear-gradient(120deg,#25a25a,#49d483);color:#071a0e}
-.btn.danger{background:#572c32;color:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>*{flex:1;min-width:130px}
-.result{margin-top:12px;padding:12px;background:#0b1017;border:1px solid #303846;border-radius:12px;color:#e8eaf0;white-space:pre-wrap;line-height:1.7;font-size:14px;min-height:42px}
-.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.stat{background:#0b1017;border:1px solid #303846;border-radius:12px;padding:10px}
-.stat small{color:var(--muted);font-size:11px}
-.stat strong{display:block;color:var(--gold2);font-size:17px;margin-top:4px}
-.log-box{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
-.log-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.log-head h4{margin:0;color:var(--gold2);font-size:15px}
-.log-list{display:flex;flex-direction:column;gap:8px}
-.log-item{background:#0b1017;border:1px solid #303846;border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.log-item.is-off{border-color:#5b4424;background:#13110c}
-.log-item strong{color:var(--gold2);font-size:13px;display:block}
+
+.row{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+}
+.row>*{
+ flex:1;
+ min-width:135px;
+}
+
+.btn{
+ border:0;
+ border-radius:12px;
+ padding:12px 14px;
+ background:linear-gradient(120deg,#d4b366,#f2dda0);
+ color:#161209;
+ font-weight:800;
+ font-size:13.5px;
+ margin-top:10px;
+ cursor:pointer;
+ transition:transform .12s ease,opacity .12s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn.secondary{
+ background:#222936;
+ color:#eef1f6;
+ border:1px solid #394252;
+}
+.btn.off{
+ background:#292115;
+ color:var(--off);
+ border:1px solid #694e27;
+}
+.btn.green{
+ background:linear-gradient(120deg,#25a25a,#49d483);
+ color:#071a0e;
+}
+.btn.danger{
+ background:#462228;
+ color:#ffd2d7;
+ border:1px solid #753740;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px;
+ margin-top:14px;
+}
+.stat{
+ background:#0b0f17;
+ border:1px solid #2b3342;
+ border-radius:14px;
+ padding:11px 10px;
+ text-align:center;
+}
+.stat small{
+ color:var(--muted);
+ font-size:11px;
+ display:block;
+}
+.stat strong{
+ display:block;
+ color:var(--gold2);
+ font-size:16.5px;
+ font-weight:800;
+ margin-top:5px;
+}
+
+.result{
+ margin-top:12px;
+ padding:12px 13px;
+ background:#0b0f17;
+ border:1px solid #2b3342;
+ border-radius:13px;
+ color:#e9edf3;
+ white-space:pre-wrap;
+ line-height:1.65;
+ font-size:13.5px;
+ min-height:44px;
+}
+.hint{
+ font-size:11.5px;
+ color:var(--muted);
+ line-height:1.6;
+ margin-top:8px;
+}
+
+/* Logs list */
+.log-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:12px;
+}
+.log-head h4{
+ margin:0;
+ color:var(--gold2);
+ font-size:15px;
+ font-weight:800;
+}
+.log-list{
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+ margin-top:14px;
+}
+.log-item{
+ background:#0b0f17;
+ border:1px solid #2b3342;
+ border-radius:14px;
+ padding:12px 13px;
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:10px;
+}
+.log-item.is-off{
+ border-color:#694e27;
+ background:#15120c;
+}
+.log-item strong{
+ color:var(--gold2);
+ font-size:13.5px;
+ display:block;
+}
 .log-item.is-off strong{color:var(--off)}
-.log-item span{color:#cbd0d9;font-size:12px;display:block;margin-top:3px}
-.log-item em{color:var(--muted);font-size:11px;font-style:normal;display:block;margin-top:4px}
-.del-btn{background:#3a2025;border:1px solid #63333b;color:#ffb4be;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer}
-.preview-wrap{margin-top:12px;text-align:center}
-.preview-wrap img{max-width:100%;border-radius:14px;border:1px solid #55482d;margin-top:8px}
-footer{text-align:center;color:#6f7784;font-size:10px;padding:24px 0 5px;letter-spacing:1.5px}
-@media(min-width:520px){.grid{grid-template-columns:repeat(4,1fr)}.tile{min-height:145px}}
+.log-item span{
+ color:#cfd5de;
+ font-size:12px;
+ display:block;
+ margin-top:4px;
+}
+.log-item em{
+ color:#9aa3b2;
+ font-size:11.5px;
+ font-style:normal;
+ display:block;
+ margin-top:5px;
+}
+.del-btn{
+ background:#381d22;
+ border:1px solid #63313a;
+ color:#ffb6c0;
+ border-radius:9px;
+ padding:6px 10px;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+ flex-shrink:0;
+}
+
+.preview-wrap{
+ margin-top:14px;
+ text-align:center;
+}
+.preview-wrap img{
+ max-width:100%;
+ border-radius:16px;
+ border:1px solid #635234;
+ margin-top:10px;
+ box-shadow:0 10px 24px rgba(0,0,0,.4);
+}
+
+footer{
+ text-align:center;
+ color:#6c7584;
+ font-size:10.5px;
+ padding:22px 0 6px;
+ letter-spacing:1.6px;
+}
+
+@media(min-width:540px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tile{min-height:138px}
+}
+@media(max-width:420px){
+ .stats{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -91,86 +428,112 @@ footer{text-align:center;color:#6f7784;font-size:10px;padding:24px 0 5px;letter-
 <div class="hero">
  <small>WELCOME TO YOUR SMART SPACE</small>
  <h2 data-i18n="welcome">Hola, bienvenido 👋</h2>
- <p data-i18n="heroDesc">Herramientas prácticas para traducción, voz, documentos y control mensual de horas con imagen para WhatsApp.</p>
+ <p data-i18n="heroDesc">Herramientas prácticas para traducción, voz, documentos y control mensual de horas con imagen limpia para WhatsApp.</p>
 </div>
 
 <div class="grid" id="home">
- <button class="tile" onclick="show('hours')"><div class="ico">🕒</div><b data-i18n="tileHours">Control de Jornada</b><span data-i18n="tileHoursSub">Registrar horas y guardar foto</span></button>
- <button class="tile" onclick="show('translate')"><div class="ico">🌍</div><b data-i18n="tileTr">Traducción Inteligente</b><span data-i18n="tileTrSub">Traducir textos entre idiomas</span></button>
- <button class="tile" onclick="show('voice')"><div class="ico">🎙️</div><b data-i18n="tileVoice">Voz a Texto</b><span data-i18n="tileVoiceSub">Dictado por voz a texto</span></button>
- <button class="tile" onclick="show('scan')"><div class="ico">📷</div><b data-i18n="tileScan">Leer Documentos</b><span data-i18n="tileScanSub">Foto a texto extraído</span></button>
+ <button class="tile" onclick="show('hours')">
+  <div class="ico">🕒</div>
+  <div><b data-i18n="tileHours">Control de Jornada</b><span data-i18n="tileHoursSub">Registrar horas y guardar foto</span></div>
+ </button>
+ <button class="tile" onclick="show('translate')">
+  <div class="ico">🌍</div>
+  <div><b data-i18n="tileTr">Traducción Inteligente</b><span data-i18n="tileTrSub">Traducir textos entre idiomas</span></div>
+ </button>
+ <button class="tile" onclick="show('voice')">
+  <div class="ico">🎙️</div>
+  <div><b data-i18n="tileVoice">Voz a Texto</b><span data-i18n="tileVoiceSub">Dictado por voz a texto</span></div>
+ </button>
+ <button class="tile" onclick="show('scan')">
+  <div class="ico">📷</div>
+  <div><b data-i18n="tileScan">Leer Documentos</b><span data-i18n="tileScanSub">Foto a texto extraído</span></div>
+ </button>
 </div>
 
 <!-- HORAS -->
 <section class="section" id="hours">
- <div class="section-head"><h3 data-i18n="secHours">🕒 Control de Jornada</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
- <label data-i18n="lblDate">Fecha</label><input type="date" id="workDate">
- <div class="row">
-  <div><label data-i18n="lblStart">Entrada</label><input type="time" id="start" value="09:00"></div>
-  <div><label data-i18n="lblEnd">Salida</label><input type="time" id="end" value="18:00"></div>
- </div>
- <div class="row">
-  <div><label data-i18n="lblBreak">Descanso (min)</label><input type="number" id="breakM" value="0" min="0"></div>
-  <div><label data-i18n="lblExtra">Horas Extra</label><input type="number" id="extra" value="0" min="0" step="0.25"></div>
- </div>
- <label data-i18n="lblNote">Nota (opcional)</label><input type="text" id="workNote" data-i18n-ph="phNote" placeholder="Ej: 1 hora extra por retraso...">
- <div class="row">
-  <button class="btn" onclick="saveWorkDay()" data-i18n="btnSaveDay">Guardar Horas</button>
-  <button class="btn off" onclick="saveOffDay()" data-i18n="btnOffDay">🚫 Día sin trabajo</button>
-  <button class="btn secondary" onclick="calcHours()" data-i18n="btnCalcOnly">Solo Calcular</button>
- </div>
- <div class="stats">
-  <div class="stat"><small data-i18n="stDay">Día actual</small><strong id="total">0h 00m</strong></div>
-  <div class="stat"><small data-i18n="stWithExtra">Con extra</small><strong id="withExtra">0h 00m</strong></div>
-  <div class="stat"><small data-i18n="stMonth">Total del mes</small><strong id="monthTotal">0h 00m</strong></div>
- </div>
- <div class="result" id="hoursOut" data-i18n="hoursEmpty">Introduce los datos y pulsa Guardar Horas.</div>
+ <div class="card">
+  <div class="section-head">
+   <h3 data-i18n="secHours">🕒 Control de Jornada</h3>
+   <button class="back" onclick="home()" data-i18n="back">Volver</button>
+  </div>
+  <label data-i18n="lblDate">Fecha</label>
+  <input type="date" id="workDate">
+  <div class="row">
+   <div><label data-i18n="lblStart">Entrada</label><input type="time" id="start" value="09:00"></div>
+   <div><label data-i18n="lblEnd">Salida</label><input type="time" id="end" value="18:00"></div>
+  </div>
+  <div class="row">
+   <div><label data-i18n="lblBreak">Descanso (min)</label><input type="number" id="breakM" value="0" min="0"></div>
+   <div><label data-i18n="lblExtra">Horas Extra</label><input type="number" id="extra" value="0" min="0" step="0.25"></div>
+  </div>
+  <label data-i18n="lblNote">Nota (opcional)</label>
+  <input type="text" id="workNote" data-i18n-ph="phNote" placeholder="Ej: 1 hora extra por retraso...">
+  <div class="row">
+   <button class="btn" onclick="saveWorkDay()" data-i18n="btnSaveDay">Guardar Horas</button>
+   <button class="btn off" onclick="saveOffDay()" data-i18n="btnOffDay">🚫 Día sin trabajo</button>
+   <button class="btn secondary" onclick="calcHours()" data-i18n="btnCalcOnly">Solo Calcular</button>
+  </div>
 
- <div class="log-box">
+  <div class="stats">
+   <div class="stat"><small data-i18n="stDay">Día actual</small><strong id="total">0h 00m</strong></div>
+   <div class="stat"><small data-i18n="stWithExtra">Con extra</small><strong id="withExtra">0h 00m</strong></div>
+   <div class="stat"><small data-i18n="stMonth">Total del mes</small><strong id="monthTotal">0h 00m</strong></div>
+  </div>
+  <div class="result" id="hoursOut" data-i18n="hoursEmpty">Introduce los datos y pulsa Guardar Horas.</div>
+ </div>
+
+ <div class="card">
   <div class="log-head">
    <h4 id="monthLabel">📋 Registros del mes</h4>
-   <input type="month" id="filterMonth" style="width:auto;padding:7px 10px;font-size:13px" onchange="renderLogs()">
+   <input type="month" id="filterMonth" style="width:auto;padding:7px 11px;font-size:13px" onchange="renderLogs()">
   </div>
   <div class="row">
    <button class="btn green" onclick="generateTableImage()" data-i18n="btnPhoto">📸 Tabla de Horas (Foto)</button>
    <button class="btn secondary" onclick="shareWhatsAppText()" data-i18n="btnWaText">💬 Enviar Texto WhatsApp</button>
   </div>
   <div class="preview-wrap" id="photoPreview"></div>
-  <div class="log-list" id="logList" style="margin-top:12px"></div>
-  <button class="btn danger" style="width:100%;margin-top:14px" onclick="clearMonthLogs()" data-i18n="btnClearMonth">Borrar registros de este mes</button>
+  <div class="log-list" id="logList"></div>
+  <button class="btn danger" style="width:100%;margin-top:16px" onclick="clearMonthLogs()" data-i18n="btnClearMonth">Borrar registros de este mes</button>
  </div>
 </section>
 
 <!-- TRADUCCION -->
 <section class="section" id="translate">
- <div class="section-head"><h3 data-i18n="secTr">🌍 Traducción Inteligente</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
- <label data-i18n="lblTrIn">Texto a traducir</label><textarea id="trIn" data-i18n-ph="phTr" placeholder="Escribe el texto aquí..."></textarea>
- <div class="row">
-  <div><label data-i18n="lblFrom">De</label><select id="trFrom"><option value="auto">Auto</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
-  <div><label data-i18n="lblTo">A</label><select id="trTo"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select></div>
+ <div class="card">
+  <div class="section-head"><h3 data-i18n="secTr">🌍 Traducción Inteligente</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+  <label data-i18n="lblTrIn">Texto a traducir</label><textarea id="trIn" data-i18n-ph="phTr" placeholder="Escribe el texto aquí..."></textarea>
+  <div class="row">
+   <div><label data-i18n="lblFrom">De</label><select id="trFrom"><option value="auto">Auto</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
+   <div><label data-i18n="lblTo">A</label><select id="trTo"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select></div>
+  </div>
+  <button class="btn" onclick="translateText()" data-i18n="btnTr">Traducir</button>
+  <button class="btn secondary" onclick="copy('trOut')" data-i18n="btnCopy">Copiar</button>
+  <div class="result" id="trOut" data-i18n="trEmpty">La traducción aparecerá aquí.</div>
  </div>
- <button class="btn" onclick="translateText()" data-i18n="btnTr">Traducir</button>
- <button class="btn secondary" onclick="copy('trOut')" data-i18n="btnCopy">Copiar</button>
- <div class="result" id="trOut" data-i18n="trEmpty">La traducción aparecerá aquí.</div>
 </section>
 
 <!-- VOZ -->
 <section class="section" id="voice">
- <div class="section-head"><h3 data-i18n="secVoice">🎙️ Voz a Texto</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
- <label data-i18n="lblVoiceLang">Idioma</label><select id="voiceLang"><option value="es-ES">Español</option><option value="ar-MA">العربية (المغرب)</option><option value="fr-FR">Français</option><option value="en-US">English</option></select>
- <textarea id="voiceText" data-i18n-ph="phVoice" placeholder="Lo que digas aparecerá aquí..."></textarea>
- <div class="row"><button class="btn" onclick="startVoice()" data-i18n="btnStartVoice">🎤 Empezar</button><button class="btn secondary" onclick="stopVoice()" data-i18n="btnStopVoice">Parar</button></div>
- <button class="btn secondary" onclick="copy('voiceText')" data-i18n="btnCopy">Copiar</button>
- <div class="hint" id="voiceHint" data-i18n="voiceHint">Requiere permiso de micrófono en Safari.</div>
+ <div class="card">
+  <div class="section-head"><h3 data-i18n="secVoice">🎙️ Voz a Texto</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+  <label data-i18n="lblVoiceLang">Idioma</label><select id="voiceLang"><option value="es-ES">Español</option><option value="ar-MA">العربية (المغرب)</option><option value="fr-FR">Français</option><option value="en-US">English</option></select>
+  <textarea id="voiceText" data-i18n-ph="phVoice" placeholder="Lo que digas aparecerá aquí..."></textarea>
+  <div class="row"><button class="btn" onclick="startVoice()" data-i18n="btnStartVoice">🎤 Empezar</button><button class="btn secondary" onclick="stopVoice()" data-i18n="btnStopVoice">Parar</button></div>
+  <button class="btn secondary" onclick="copy('voiceText')" data-i18n="btnCopy">Copiar</button>
+  <div class="hint" id="voiceHint" data-i18n="voiceHint">Requiere permiso de micrófono en Safari.</div>
+ </div>
 </section>
 
 <!-- SCAN -->
 <section class="section" id="scan">
- <div class="section-head"><h3 data-i18n="secScan">📷 Leer Documentos</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
- <label data-i18n="lblPhoto">Elige una foto del documento</label><input id="photo" type="file" accept="image/*" capture="environment">
- <button class="btn" onclick="readPhoto()" data-i18n="btnReadPhoto">Extraer Texto</button>
- <div class="result" id="scanOut" data-i18n="scanEmpty">El texto extraído aparecerá aquí.</div>
- <button class="btn secondary" onclick="copy('scanOut')" data-i18n="btnCopy">Copiar</button>
+ <div class="card">
+  <div class="section-head"><h3 data-i18n="secScan">📷 Leer Documentos</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+  <label data-i18n="lblPhoto">Elige una foto del documento</label><input id="photo" type="file" accept="image/*" capture="environment">
+  <button class="btn" onclick="readPhoto()" data-i18n="btnReadPhoto">Extraer Texto</button>
+  <div class="result" id="scanOut" data-i18n="scanEmpty">El texto extraído aparecerá aquí.</div>
+  <button class="btn secondary" onclick="copy('scanOut')" data-i18n="btnCopy">Copiar</button>
+ </div>
 </section>
 
 <footer>SIMO SMART BOX · CONTROL DE JORNADA CHARAFI</footer>
@@ -185,7 +548,7 @@ const I18N={
   appTitle:'Control y Herramientas',
   appSub:'Todo lo que necesitas en un toque',
   welcome:'Hola, bienvenido 👋',
-  heroDesc:'Herramientas prácticas para traducción, voz, documentos y control mensual de horas con imagen para WhatsApp.',
+  heroDesc:'Herramientas prácticas para traducción, voz, documentos y control mensual de horas con imagen limpia para WhatsApp.',
   tileHours:'Control de Jornada',
   tileHoursSub:'Registrar horas y guardar foto',
   tileTr:'Traducción Inteligente',
@@ -211,7 +574,7 @@ const I18N={
   stMonth:'Total del mes',
   hoursEmpty:'Introduce los datos y pulsa Guardar Horas.',
   btnPhoto:'📸 Tabla de Horas (Foto)',
-  btnWaText:'💬 Texto WhatsApp',
+  btnWaText:'💬 Enviar Texto WhatsApp',
   btnClearMonth:'Borrar registros de este mes',
   secTr:'🌍 Traducción Inteligente',
   lblTrIn:'Texto a traducir',
@@ -247,7 +610,7 @@ const I18N={
   appTitle:'صندوق الأدوات وساعات العمل',
   appSub:'كلشي تحتاج بضغطة وحدة',
   welcome:'مرحبا بيك 👋',
-  heroDesc:'أدوات عملية للترجمة، الصوت، قراءة الوثائق وحساب ساعات الشهر كامل فصورة وحدة لواتساب.',
+  heroDesc:'أدوات عملية للترجمة، الصوت، قراءة الوثائق وحساب ساعات الشهر كامل فصورة منظمة لواتساب.',
   tileHours:'ساعات الخدمة',
   tileHoursSub:'تسجيل الساعات وصورة الشهر',
   tileTr:'الترجمة الذكية',
@@ -629,10 +992,10 @@ function generateTableImage(){
  const isAR=currentLang==='ar';
 
  const W=1080;
- const headerH=250;
- const colHeadH=64;
- const rowH=78;
- const footerH=90;
+ const headerH=240;
+ const colHeadH=60;
+ const rowH=76;
+ const footerH=82;
  const H=headerH+colHeadH+(logs.length*rowH)+footerH;
 
  const canvas=document.createElement('canvas');
@@ -643,66 +1006,69 @@ function generateTableImage(){
  ctx.fillStyle='#090b10';
  ctx.fillRect(0,0,W,H);
 
- roundRect(ctx,36,32,W-72,185,24,'#161b26','#665536',2);
+ // Top card
+ roundRect(ctx,36,28,W-72,182,22,'#151a26','#665536',2);
 
  ctx.fillStyle='#e4c477';
- ctx.font='bold 24px -apple-system, Arial, sans-serif';
- ctx.fillText('✦ CONTROL DE JORNADA · CHARAFI ✦',68,82);
+ ctx.font='bold 22px -apple-system, Arial, sans-serif';
+ ctx.fillText('✦ CONTROL DE JORNADA · CHARAFI ✦',66,76);
 
  ctx.fillStyle='#a5adba';
- ctx.font='22px -apple-system, Arial, sans-serif';
- ctx.fillText((isAR?'الشهر: ':'MES: ')+ym+'   |   '+(isAR?'أيام العمل: ':'DÍAS: ')+workedCount,68,125);
+ ctx.font='21px -apple-system, Arial, sans-serif';
+ ctx.fillText((isAR?'الشهر: ':'MES: ')+ym+'   ·   '+(isAR?'أيام العمل: ':'DÍAS: ')+workedCount,66,118);
 
  ctx.fillStyle='#f6dfa0';
- ctx.font='bold 42px -apple-system, Arial, sans-serif';
- ctx.fillText((isAR?'المجموع: ':'TOTAL: ')+fmt(totalMin),68,184);
+ ctx.font='bold 40px -apple-system, Arial, sans-serif';
+ ctx.fillText((isAR?'المجموع: ':'TOTAL: ')+fmt(totalMin),66,178);
 
- const tableY=242;
- roundRect(ctx,36,tableY,W-72,colHeadH,14,'#222836','#3a414e',1);
+ // Table header
+ const tableY=232;
+ roundRect(ctx,36,tableY,W-72,colHeadH,14,'#202736','#384152',1);
  ctx.fillStyle='#f6dfa0';
- ctx.font='bold 20px -apple-system, Arial, sans-serif';
- ctx.fillText(isAR?'التاريخ':'FECHA',60,tableY+40);
- ctx.fillText(isAR?'الدخول':'ENTRADA',310,tableY+40);
- ctx.fillText(isAR?'الخروج':'SALIDA',465,tableY+40);
- ctx.fillText(isAR?'المجموع':'TOTAL',620,tableY+40);
- ctx.fillText(isAR?'ملاحظة':'NOTA',775,tableY+40);
+ ctx.font='bold 19px -apple-system, Arial, sans-serif';
+ ctx.fillText(isAR?'التاريخ':'FECHA',58,tableY+38);
+ ctx.fillText(isAR?'الدخول':'ENTRADA',295,tableY+38);
+ ctx.fillText(isAR?'الخروج':'SALIDA',430,tableY+38);
+ ctx.fillText(isAR?'المجموع':'TOTAL',565,tableY+38);
+ ctx.fillText(isAR?'ملاحظة':'NOTA',715,tableY+38);
 
+ // Rows
  logs.forEach((item,i)=>{
   const y=tableY+colHeadH+8+(i*rowH);
-  roundRect(ctx,36,y,W-72,rowH-8,12,item.off?'#1a160e':(i%2===0?'#121722':'#161c29'),item.off?'#6a4f28':'#272e3d',1);
+  roundRect(ctx,36,y,W-72,rowH-8,12,item.off?'#1a150d':(i%2===0?'#111622':'#161c2a'),item.off?'#694e27':'#262e3e',1);
 
   ctx.fillStyle='#ffffff';
-  ctx.font='bold 21px -apple-system, Arial, sans-serif';
-  ctx.fillText(formatPrettyDate(item.date),60,y+43);
+  ctx.font='bold 20px -apple-system, Arial, sans-serif';
+  ctx.fillText(formatPrettyDate(item.date),58,y+41);
 
   const nText=getNoteForLang(item,currentLang);
 
   if(item.off){
    ctx.fillStyle='#f0a85a';
-   ctx.font='bold 20px -apple-system, Arial, sans-serif';
-   ctx.fillText(I18N[currentLang].offShort,310,y+43);
-   ctx.fillText('-',485,y+43);
-   ctx.fillText('0h 00m',620,y+43);
+   ctx.font='bold 18px -apple-system, Arial, sans-serif';
+   ctx.fillText(I18N[currentLang].offShort,295,y+41);
+   ctx.fillText('—',455,y+41);
+   ctx.fillText('0h 00m',565,y+41);
   }else{
-   ctx.fillStyle='#cbd0d9';
-   ctx.font='21px -apple-system, Arial, sans-serif';
-   ctx.fillText(item.s,322,y+43);
-   ctx.fillText(item.e,475,y+43);
+   ctx.fillStyle='#d2d7e0';
+   ctx.font='20px -apple-system, Arial, sans-serif';
+   ctx.fillText(item.s,305,y+41);
+   ctx.fillText(item.e,440,y+41);
 
    ctx.fillStyle='#69d6a0';
-   ctx.font='bold 22px -apple-system, Arial, sans-serif';
-   ctx.fillText(fmt(item.all),620,y+43);
+   ctx.font='bold 21px -apple-system, Arial, sans-serif';
+   ctx.fillText(fmt(item.all),565,y+41);
   }
 
-  ctx.fillStyle='#a5adba';
+  ctx.fillStyle='#b3bccb';
   ctx.font='18px -apple-system, Arial, sans-serif';
-  const noteTxt=(nText||'-').slice(0,26);
-  ctx.fillText(noteTxt,775,y+43);
+  const noteTxt=(nText||'—').slice(0,30);
+  ctx.fillText(noteTxt,715,y+41);
  });
 
- ctx.fillStyle='#6f7784';
- ctx.font='19px -apple-system, Arial, sans-serif';
- ctx.fillText('SIMO SMART BOX · '+todayISO,60,H-32);
+ ctx.fillStyle='#6c7584';
+ ctx.font='18px -apple-system, Arial, sans-serif';
+ ctx.fillText('SIMO SMART BOX · '+todayISO,58,H-28);
 
  const dataUrl=canvas.toDataURL('image/png');
  const wrap=$('photoPreview');
