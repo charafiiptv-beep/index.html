@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="SIMO SMART BOX">
 <title>SIMO SMART BOX</title>
 <style>
-:root{--bg:#090b10;--panel:#141821;--panel2:#1a202b;--gold:#e4c477;--gold2:#f6dfa0;--muted:#a5adba;--line:#2b303b;--green:#69d6a0}
+:root{--bg:#090b10;--panel:#141821;--panel2:#1a202b;--gold:#e4c477;--gold2:#f6dfa0;--muted:#a5adba;--line:#2b303b;--green:#69d6a0;--off:#f0a85a}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at top,#1b2030 0,#090b10 52%);color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
 .app{max-width:680px;margin:auto}
@@ -43,6 +43,7 @@ textarea{min-height:105px;resize:vertical;line-height:1.6}
 input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .btn{border:0;border-radius:12px;padding:12px 14px;background:linear-gradient(120deg,#d4b366,#f2dda0);color:#17130a;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer}
 .btn.secondary{background:#252d39;color:#eee;border:1px solid #3a4351}
+.btn.off{background:#2b2317;color:var(--off);border:1px solid #6a4f28}
 .btn.green{background:linear-gradient(120deg,#25a25a,#49d483);color:#071a0e}
 .btn.danger{background:#572c32;color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -58,7 +59,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .log-head h4{margin:0;color:var(--gold2);font-size:15px}
 .log-list{display:flex;flex-direction:column;gap:8px}
 .log-item{background:#0b1017;border:1px solid #303846;border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.log-item.is-off{border-color:#5b4424;background:#13110c}
 .log-item strong{color:var(--gold2);font-size:13px;display:block}
+.log-item.is-off strong{color:var(--off)}
 .log-item span{color:#cbd0d9;font-size:12px;display:block;margin-top:3px}
 .log-item em{color:var(--muted);font-size:11px;font-style:normal;display:block;margin-top:4px}
 .del-btn{background:#3a2025;border:1px solid #63333b;color:#ffb4be;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer}
@@ -113,6 +116,7 @@ footer{text-align:center;color:#6f7784;font-size:10px;padding:24px 0 5px;letter-
  <label data-i18n="lblNote">Nota (opcional)</label><input type="text" id="workNote" data-i18n-ph="phNote" placeholder="Ej: 1 hora extra por retraso...">
  <div class="row">
   <button class="btn" onclick="saveWorkDay()" data-i18n="btnSaveDay">Guardar Horas</button>
+  <button class="btn off" onclick="saveOffDay()" data-i18n="btnOffDay">🚫 Día sin trabajo</button>
   <button class="btn secondary" onclick="calcHours()" data-i18n="btnCalcOnly">Solo Calcular</button>
  </div>
  <div class="stats">
@@ -200,6 +204,7 @@ const I18N={
   lblNote:'Nota (opcional)',
   phNote:'Ej: 1 hora extra por retraso...',
   btnSaveDay:'Guardar Horas',
+  btnOffDay:'🚫 Día sin trabajo',
   btnCalcOnly:'Solo Calcular',
   stDay:'Día actual',
   stWithExtra:'Con extra',
@@ -228,6 +233,9 @@ const I18N={
   scanEmpty:'El texto extraído aparecerá aquí.',
   noRecords:'No hay registros en este mes.',
   savedMsg:'✅ Día guardado correctamente.',
+  offSavedMsg:'✅ Registrado como día sin trabajo.',
+  offLabel:'Día sin trabajo',
+  offShort:'SIN TRABAJO',
   translatingNote:'⏳ Traduciendo nota...',
   copiedMsg:'✅ Texto copiado.',
   confirmDel:'¿Borrar este registro?',
@@ -258,6 +266,7 @@ const I18N={
   lblNote:'ملاحظة (اختياري)',
   phNote:'مثال: ساعة إضافية بسبب التأخير...',
   btnSaveDay:'حفظ الساعات',
+  btnOffDay:'🚫 يوم بلا خدمة',
   btnCalcOnly:'حساب فقط',
   stDay:'مجموع اليوم',
   stWithExtra:'مع الإضافي',
@@ -286,6 +295,9 @@ const I18N={
   scanEmpty:'النص المستخرج غادي تبان هنا.',
   noRecords:'ما كاين حتى تسجيل فهاد الشهر.',
   savedMsg:'✅ تم حفظ اليوم وترجمة الملاحظة بنجاح.',
+  offSavedMsg:'✅ تم تسجيل النهار كـ "يوم بلا خدمة".',
+  offLabel:'يوم بلا خدمة',
+  offShort:'بلا خدمة',
   translatingNote:'⏳ جاري ترجمة الملاحظة...',
   copiedMsg:'✅ تم نسخ النص.',
   confirmDel:'واش بغيتي تمسح هاد النهار؟',
@@ -350,7 +362,6 @@ async function setLang(lang){
   if(dict[k])el.placeholder=dict[k];
  });
 
- // Translate current input note if filled
  const curNote=$('workNote').value.trim();
  if(curNote){
   if(lang==='es' && hasArabic(curNote)){
@@ -360,7 +371,6 @@ async function setLang(lang){
   }
  }
 
- // Ensure all saved logs have both ES and AR translations
  const logs=getLogs();
  let changed=false;
  for(let i=0;i<logs.length;i++){
@@ -476,6 +486,7 @@ async function saveWorkDay(){
  const idx=logs.findIndex(x=>x.date===date);
  const entry={
   date,
+  off:false,
   s:res.s,
   e:res.e,
   brk:res.brk,
@@ -491,6 +502,44 @@ async function saveWorkDay(){
  setLogs(logs);
  $('filterMonth').value=date.slice(0,7);
  $('hoursOut').textContent=I18N[currentLang].savedMsg+'\n'+$('hoursOut').textContent;
+ renderLogs();
+}
+
+async function saveOffDay(){
+ const date=$('workDate').value||todayISO;
+ const rawNote=$('workNote').value.trim();
+ if(rawNote)$('hoursOut').textContent=I18N[currentLang].translatingNote;
+
+ const trNote=await buildBilingualNote(rawNote);
+ const displayNote=getNoteForLang(trNote,currentLang);
+
+ $('total').textContent='0h 00m';
+ $('withExtra').textContent='0h 00m';
+
+ const logs=getLogs();
+ const idx=logs.findIndex(x=>x.date===date);
+ const entry={
+  date,
+  off:true,
+  s:'--',
+  e:'--',
+  brk:0,
+  extraMin:0,
+  all:0,
+  noteRaw:trNote.raw,
+  noteES:trNote.es,
+  noteAR:trNote.ar,
+  note:displayNote
+ };
+ if(idx>=0)logs[idx]=entry; else logs.push(entry);
+ logs.sort((a,b)=>a.date.localeCompare(b.date));
+ setLogs(logs);
+ $('filterMonth').value=date.slice(0,7);
+
+ $('hoursOut').textContent=
+  `${I18N[currentLang].offSavedMsg}\n`+
+  `${formatPrettyDate(date)} — ${I18N[currentLang].offLabel}`+
+  (displayNote?`\n${currentLang==='ar'?'ملاحظة':'Nota'}: ${displayNote}`:'');
  renderLogs();
 }
 
@@ -513,9 +562,10 @@ function clearMonthLogs(){
 function renderLogs(){
  const ym=$('filterMonth').value||todayISO.slice(0,7);
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
- const totalMin=logs.reduce((acc,x)=>acc+(x.all||0),0);
+ const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
+ const workedCount=logs.filter(x=>!x.off).length;
  $('monthTotal').textContent=fmt(totalMin);
- $('monthLabel').textContent=(currentLang==='ar'?'📋 سجل الشهر: ':'📋 Registros: ')+ym+` (${logs.length})`;
+ $('monthLabel').textContent=(currentLang==='ar'?'📋 سجل الشهر: ':'📋 Registros: ')+ym+` (${workedCount} ${currentLang==='ar'?'أيام عمل':'días'})`;
  const list=$('logList');
  if(!logs.length){
   list.innerHTML=`<div class="hint">${I18N[currentLang].noRecords}</div>`;
@@ -523,6 +573,18 @@ function renderLogs(){
  }
  list.innerHTML=logs.map(item=>{
   const nText=getNoteForLang(item,currentLang);
+  if(item.off){
+   return `
+   <div class="log-item is-off">
+    <div>
+     <strong>${formatPrettyDate(item.date)} — ${I18N[currentLang].offLabel}</strong>
+     <span>0h 00m</span>
+     ${nText?`<em>📝 ${escapeHtml(nText)}</em>`:''}
+    </div>
+    <button class="del-btn" onclick="deleteLog('${item.date}')">✕</button>
+   </div>
+   `;
+  }
   return `
   <div class="log-item">
    <div>
@@ -544,11 +606,16 @@ function shareWhatsAppText(){
  const ym=$('filterMonth').value||todayISO.slice(0,7);
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
  if(!logs.length){alert(I18N[currentLang].noRecords);return;}
- const totalMin=logs.reduce((acc,x)=>acc+(x.all||0),0);
- let txt=`*CONTROL DE JORNADA - CHARAFI*\n${currentLang==='ar'?'الشهر':'Mes'}: ${ym}\n${currentLang==='ar'?'المجموع':'Total'}: *${fmt(totalMin)}* (${logs.length} ${currentLang==='ar'?'أيام':'días'})\n\n`;
+ const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
+ const workedCount=logs.filter(x=>!x.off).length;
+ let txt=`*CONTROL DE JORNADA - CHARAFI*\n${currentLang==='ar'?'الشهر':'Mes'}: ${ym}\n${currentLang==='ar'?'المجموع':'Total'}: *${fmt(totalMin)}* (${workedCount} ${currentLang==='ar'?'أيام عمل':'días trabajados'})\n\n`;
  logs.forEach(x=>{
   const nText=getNoteForLang(x,currentLang);
-  txt+=`• ${formatPrettyDate(x.date)}\n  ${x.s} - ${x.e} => *${fmt(x.all)}*${nText?' ('+nText+')':''}\n`;
+  if(x.off){
+   txt+=`• ${formatPrettyDate(x.date)} => *${I18N[currentLang].offLabel}*${nText?' ('+nText+')':''}\n`;
+  }else{
+   txt+=`• ${formatPrettyDate(x.date)}\n  ${x.s} - ${x.e} => *${fmt(x.all)}*${nText?' ('+nText+')':''}\n`;
+  }
  });
  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
 }
@@ -557,7 +624,8 @@ function generateTableImage(){
  const ym=$('filterMonth').value||todayISO.slice(0,7);
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
  if(!logs.length){alert(I18N[currentLang].noRecords);return;}
- const totalMin=logs.reduce((acc,x)=>acc+(x.all||0),0);
+ const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
+ const workedCount=logs.filter(x=>!x.off).length;
  const isAR=currentLang==='ar';
 
  const W=1080;
@@ -583,7 +651,7 @@ function generateTableImage(){
 
  ctx.fillStyle='#a5adba';
  ctx.font='22px -apple-system, Arial, sans-serif';
- ctx.fillText((isAR?'الشهر: ':'MES: ')+ym+'   |   '+(isAR?'الأيام: ':'DÍAS: ')+logs.length,68,125);
+ ctx.fillText((isAR?'الشهر: ':'MES: ')+ym+'   |   '+(isAR?'أيام العمل: ':'DÍAS: ')+workedCount,68,125);
 
  ctx.fillStyle='#f6dfa0';
  ctx.font='bold 42px -apple-system, Arial, sans-serif';
@@ -601,24 +669,34 @@ function generateTableImage(){
 
  logs.forEach((item,i)=>{
   const y=tableY+colHeadH+8+(i*rowH);
-  roundRect(ctx,36,y,W-72,rowH-8,12,i%2===0?'#121722':'#161c29','#272e3d',1);
+  roundRect(ctx,36,y,W-72,rowH-8,12,item.off?'#1a160e':(i%2===0?'#121722':'#161c29'),item.off?'#6a4f28':'#272e3d',1);
 
   ctx.fillStyle='#ffffff';
   ctx.font='bold 21px -apple-system, Arial, sans-serif';
   ctx.fillText(formatPrettyDate(item.date),60,y+43);
 
-  ctx.fillStyle='#cbd0d9';
-  ctx.font='21px -apple-system, Arial, sans-serif';
-  ctx.fillText(item.s,322,y+43);
-  ctx.fillText(item.e,475,y+43);
+  const nText=getNoteForLang(item,currentLang);
 
-  ctx.fillStyle='#69d6a0';
-  ctx.font='bold 22px -apple-system, Arial, sans-serif';
-  ctx.fillText(fmt(item.all),620,y+43);
+  if(item.off){
+   ctx.fillStyle='#f0a85a';
+   ctx.font='bold 20px -apple-system, Arial, sans-serif';
+   ctx.fillText(I18N[currentLang].offShort,310,y+43);
+   ctx.fillText('-',485,y+43);
+   ctx.fillText('0h 00m',620,y+43);
+  }else{
+   ctx.fillStyle='#cbd0d9';
+   ctx.font='21px -apple-system, Arial, sans-serif';
+   ctx.fillText(item.s,322,y+43);
+   ctx.fillText(item.e,475,y+43);
+
+   ctx.fillStyle='#69d6a0';
+   ctx.font='bold 22px -apple-system, Arial, sans-serif';
+   ctx.fillText(fmt(item.all),620,y+43);
+  }
 
   ctx.fillStyle='#a5adba';
   ctx.font='18px -apple-system, Arial, sans-serif';
-  const noteTxt=(getNoteForLang(item,currentLang)||'-').slice(0,26);
+  const noteTxt=(nText||'-').slice(0,26);
   ctx.fillText(noteTxt,775,y+43);
  });
 
