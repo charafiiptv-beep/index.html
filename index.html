@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="es" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -10,13 +10,60 @@
 <title>SIMO SMART BOX</title>
 <style>
 :root{--bg:#090b10;--panel:#141821;--panel2:#1a202b;--gold:#e4c477;--gold2:#f6dfa0;--muted:#a5adba;--line:#2b303b;--green:#69d6a0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2030 0,#090b10 52%);color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
-.app{max-width:680px;margin:auto}.top{padding:25px 4px 18px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800}.title{font-size:27px;font-weight:900;margin-top:7px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.clock{border:1px solid #55482d;border-radius:15px;padding:10px 12px;color:var(--gold2);font-weight:800;font-size:13px;background:#171711}
-.hero{border:1px solid #665536;border-radius:22px;padding:18px;background:linear-gradient(125deg,#282313,#171a22 60%,#111722);box-shadow:0 12px 35px #0008;margin-bottom:17px}.hero small{color:var(--gold2);letter-spacing:1px}.hero h2{margin:7px 0;font-size:20px}.hero p{margin:0;color:#c2c5cc;font-size:13px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:linear-gradient(145deg,#1b202b,#11151d);border:1px solid var(--line);border-radius:18px;padding:16px 14px;text-align:right;min-height:130px;color:white;cursor:pointer;transition:.15s}.tile:active{transform:scale(.98);border-color:var(--gold)}.ico{font-size:25px;margin-bottom:11px}.tile b{display:block;font-size:15px}.tile span{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:5px}
-.section{display:none;margin-top:18px;background:#121720;border:1px solid var(--line);border-radius:20px;padding:16px}.section.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section h3{margin:0;color:var(--gold2);font-size:18px}.back{background:#252b36;border:1px solid #3a414e;color:#eee;border-radius:10px;padding:8px 12px}
-label{display:block;color:#cbd0d9;font-size:12px;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #353d49;background:#0b0f16;color:#fff;border-radius:12px;padding:12px;font-size:15px;outline:none}textarea{min-height:110px;resize:vertical;line-height:1.6}input:focus,textarea:focus,select:focus{border-color:var(--gold)}
-.btn{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(120deg,#d4b366,#f2dda0);color:#17130a;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer}.btn.secondary{background:#252d39;color:#eee;border:1px solid #3a4351}.btn.danger{background:#572c32;color:#fff}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.result{margin-top:12px;padding:12px;background:#0b1017;border:1px solid #303846;border-radius:12px;color:#e8eaf0;white-space:pre-wrap;line-height:1.7;font-size:14px;min-height:42px}.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.stat{background:#0b1017;border:1px solid #303846;border-radius:12px;padding:12px}.stat small{color:var(--muted)}.stat strong{display:block;color:var(--gold2);font-size:20px;margin-top:4px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1b2030 0,#090b10 52%);color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
+.app{max-width:680px;margin:auto}
+.top{padding:22px 4px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:11px;letter-spacing:2.5px;color:var(--gold);font-weight:800}
+.title{font-size:24px;font-weight:900;margin-top:5px}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.top-right{display:flex;align-items:center;gap:8px}
+.lang-switch{display:flex;border:1px solid #55482d;border-radius:12px;overflow:hidden;background:#14171f}
+.lang-btn{border:0;background:transparent;color:var(--muted);padding:8px 11px;font-weight:800;font-size:12px;cursor:pointer}
+.lang-btn.active{background:linear-gradient(120deg,#d4b366,#f2dda0);color:#17130a}
+.clock{border:1px solid #55482d;border-radius:12px;padding:8px 11px;color:var(--gold2);font-weight:800;font-size:13px;background:#171711}
+.hero{border:1px solid #665536;border-radius:22px;padding:18px;background:linear-gradient(125deg,#282313,#171a22 60%,#111722);box-shadow:0 12px 35px #0008;margin-bottom:17px}
+.hero small{color:var(--gold2);letter-spacing:1px}
+.hero h2{margin:7px 0;font-size:20px}
+.hero p{margin:0;color:#c2c5cc;font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:linear-gradient(145deg,#1b202b,#11151d);border:1px solid var(--line);border-radius:18px;padding:16px 14px;text-align:start;min-height:130px;color:white;cursor:pointer;transition:.15s}
+.tile:active{transform:scale(.98);border-color:var(--gold)}
+.ico{font-size:25px;margin-bottom:11px}
+.tile b{display:block;font-size:15px}
+.tile span{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:5px}
+.section{display:none;margin-top:18px;background:#121720;border:1px solid var(--line);border-radius:20px;padding:16px}
+.section.active{display:block}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section h3{margin:0;color:var(--gold2);font-size:18px}
+.back{background:#252b36;border:1px solid #3a414e;color:#eee;border-radius:10px;padding:8px 12px;cursor:pointer}
+label{display:block;color:#cbd0d9;font-size:12px;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid #353d49;background:#0b0f16;color:#fff;border-radius:12px;padding:12px;font-size:15px;outline:none}
+textarea{min-height:105px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.btn{border:0;border-radius:12px;padding:12px 14px;background:linear-gradient(120deg,#d4b366,#f2dda0);color:#17130a;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer}
+.btn.secondary{background:#252d39;color:#eee;border:1px solid #3a4351}
+.btn.green{background:linear-gradient(120deg,#25a25a,#49d483);color:#071a0e}
+.btn.danger{background:#572c32;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:130px}
+.result{margin-top:12px;padding:12px;background:#0b1017;border:1px solid #303846;border-radius:12px;color:#e8eaf0;white-space:pre-wrap;line-height:1.7;font-size:14px;min-height:42px}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:#0b1017;border:1px solid #303846;border-radius:12px;padding:10px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;color:var(--gold2);font-size:17px;margin-top:4px}
+.log-box{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.log-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.log-head h4{margin:0;color:var(--gold2);font-size:15px}
+.log-list{display:flex;flex-direction:column;gap:8px}
+.log-item{background:#0b1017;border:1px solid #303846;border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.log-item strong{color:var(--gold2);font-size:13px;display:block}
+.log-item span{color:#cbd0d9;font-size:12px;display:block;margin-top:3px}
+.log-item em{color:var(--muted);font-size:11px;font-style:normal;display:block;margin-top:3px}
+.del-btn{background:#3a2025;border:1px solid #63333b;color:#ffb4be;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer}
+.preview-wrap{margin-top:12px;text-align:center}
+.preview-wrap img{max-width:100%;border-radius:14px;border:1px solid #55482d;margin-top:8px}
 footer{text-align:center;color:#6f7784;font-size:10px;padding:24px 0 5px;letter-spacing:1.5px}
 @media(min-width:520px){.grid{grid-template-columns:repeat(4,1fr)}.tile{min-height:145px}}
 </style>
@@ -24,100 +71,577 @@ footer{text-align:center;color:#6f7784;font-size:10px;padding:24px 0 5px;letter-
 <body>
 <div class="app">
 <header class="top">
- <div><div class="brand">✦ SIMO SMART BOX ✦</div><div class="title">صندوق الأدوات الذكي</div><div class="sub">كلشي تحتاج بضغطة وحدة</div></div>
- <div class="clock" id="clock">--:--</div>
+ <div>
+  <div class="brand">✦ SIMO SMART BOX ✦</div>
+  <div class="title" data-i18n="appTitle">Control y Herramientas</div>
+  <div class="sub" data-i18n="appSub">Todo lo que necesitas en un toque</div>
+ </div>
+ <div class="top-right">
+  <div class="lang-switch">
+   <button class="lang-btn active" id="btnES" onclick="setLang('es')">ES</button>
+   <button class="lang-btn" id="btnAR" onclick="setLang('ar')">AR</button>
+  </div>
+  <div class="clock" id="clock">--:--</div>
+ </div>
 </header>
-<div class="hero"><small>WELCOME TO YOUR SMART SPACE</small><h2>مرحبا بيك 👋</h2><p>أدوات عملية للترجمة، الصوت، الوثائق وحساب ساعات الخدمة. تصميم خفيف ومناسب للآيفون.</p></div>
+
+<div class="hero">
+ <small>WELCOME TO YOUR SMART SPACE</small>
+ <h2 data-i18n="welcome">Hola, bienvenido 👋</h2>
+ <p data-i18n="heroDesc">Herramientas prácticas para traducción, voz, documentos y control mensual de horas con imagen para WhatsApp.</p>
+</div>
+
 <div class="grid" id="home">
- <button class="tile" onclick="show('translate')"><div class="ico">🌍</div><b>الترجمة الذكية</b><span>ترجم النصوص بين اللغات</span></button>
- <button class="tile" onclick="show('voice')"><div class="ico">🎙️</div><b>الصوت إلى كتابة</b><span>إملاء صوتي وتحويله لنص</span></button>
- <button class="tile" onclick="show('scan')"><div class="ico">📷</div><b>قراءة الوثائق</b><span>صوّر ورقة واستخرج النص</span></button>
- <button class="tile" onclick="show('hours')"><div class="ico">🕒</div><b>ساعات الخدمة</b><span>حساب الساعات والإضافي</span></button>
+ <button class="tile" onclick="show('hours')"><div class="ico">🕒</div><b data-i18n="tileHours">Control de Jornada</b><span data-i18n="tileHoursSub">Registrar horas y guardar foto</span></button>
+ <button class="tile" onclick="show('translate')"><div class="ico">🌍</div><b data-i18n="tileTr">Traducción Inteligente</b><span data-i18n="tileTrSub">Traducir textos entre idiomas</span></button>
+ <button class="tile" onclick="show('voice')"><div class="ico">🎙️</div><b data-i18n="tileVoice">Voz a Texto</b><span data-i18n="tileVoiceSub">Dictado por voz a texto</span></button>
+ <button class="tile" onclick="show('scan')"><div class="ico">📷</div><b data-i18n="tileScan">Leer Documentos</b><span data-i18n="tileScanSub">Foto a texto extraído</span></button>
 </div>
 
-<section class="section" id="translate">
- <div class="section-head"><h3>🌍 الترجمة الذكية</h3><button class="back" onclick="home()">رجوع</button></div>
- <label>النص اللي بغيتي تترجم</label><textarea id="trIn" placeholder="كتب النص هنا..."></textarea>
- <div class="row"><div><label>من</label><select id="trFrom"><option value="auto">تلقائي</option><option value="es">الإسبانية</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option><option value="ar">العربية</option></select></div><div><label>إلى</label><select id="trTo"><option value="ar">العربية</option><option value="es">الإسبانية</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option></select></div></div>
- <button class="btn" onclick="translateText()">ترجم النص</button><button class="btn secondary" onclick="copy('trOut')">نسخ الترجمة</button>
- <div class="result" id="trOut">الترجمة غادي تبان هنا.</div><div class="hint">الترجمة كتحتاج اتصال بالإنترنت. ما تدخلش معلومات سرية أو كلمات السر.</div>
-</section>
-
-<section class="section" id="voice">
- <div class="section-head"><h3>🎙️ الصوت إلى كتابة</h3><button class="back" onclick="home()">رجوع</button></div>
- <label>لغة الكلام</label><select id="voiceLang"><option value="es-ES">Español</option><option value="ar-MA">العربية (المغرب)</option><option value="fr-FR">Français</option><option value="en-US">English</option></select>
- <textarea id="voiceText" placeholder="الكلام اللي غادي تقول غادي يبان هنا..."></textarea>
- <div class="row"><button class="btn" onclick="startVoice()">🎤 ابدأ التسجيل</button><button class="btn secondary" onclick="stopVoice()">إيقاف</button></div>
- <button class="btn secondary" onclick="copy('voiceText')">نسخ النص</button><div class="hint" id="voiceHint">خاص Safari أو المتصفح يدعم الإملاء الصوتي، وقد يطلب الإذن بالميكروفون.</div>
-</section>
-
-<section class="section" id="scan">
- <div class="section-head"><h3>📷 قراءة الوثائق</h3><button class="back" onclick="home()">رجوع</button></div>
- <label>اختار صورة ديال ورقة أو وثيقة</label><input id="photo" type="file" accept="image/*" capture="environment">
- <button class="btn" onclick="readPhoto()">استخراج النص من الصورة</button>
- <div class="result" id="scanOut">النص المستخرج غادي يبان هنا.</div>
- <button class="btn secondary" onclick="copy('scanOut')">نسخ النص</button>
- <div class="hint" id="scanHint">قراءة الصور كتستعمل خدمة OCR عبر الإنترنت (Tesseract). أول استعمال قد ياخذ شوية ديال الوقت.</div>
-</section>
-
+<!-- HORAS -->
 <section class="section" id="hours">
- <div class="section-head"><h3>🕒 حساب ساعات الخدمة</h3><button class="back" onclick="home()">رجوع</button></div>
- <label>تاريخ الخدمة</label><input type="date" id="workDate">
- <div class="row"><div><label>ساعة الدخول</label><input type="time" id="start" value="09:00"></div><div><label>ساعة الخروج</label><input type="time" id="end" value="18:00"></div></div>
- <div class="row"><div><label>الراحة بالدقائق</label><input type="number" id="breakM" value="0" min="0"></div><div><label>الساعات الإضافية</label><input type="number" id="extra" value="0" min="0" step="0.25"></div></div>
- <button class="btn" onclick="calcHours()">احسب الساعات</button>
- <div class="stats"><div class="stat"><small>مجموع الخدمة</small><strong id="total">0h 00m</strong></div><div class="stat"><small>مع الإضافي</small><strong id="withExtra">0h 00m</strong></div></div>
- <div class="result" id="hoursOut">دخل المعلومات واضغط على احسب.</div>
- <div class="row"><button class="btn secondary" onclick="copy('hoursOut')">نسخ التقرير</button><button class="btn secondary" onclick="resetHours()">مسح</button></div>
+ <div class="section-head"><h3 data-i18n="secHours">🕒 Control de Jornada</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+ <label data-i18n="lblDate">Fecha</label><input type="date" id="workDate">
+ <div class="row">
+  <div><label data-i18n="lblStart">Entrada</label><input type="time" id="start" value="09:00"></div>
+  <div><label data-i18n="lblEnd">Salida</label><input type="time" id="end" value="18:00"></div>
+ </div>
+ <div class="row">
+  <div><label data-i18n="lblBreak">Descanso (min)</label><input type="number" id="breakM" value="0" min="0"></div>
+  <div><label data-i18n="lblExtra">Horas Extra</label><input type="number" id="extra" value="0" min="0" step="0.25"></div>
+ </div>
+ <label data-i18n="lblNote">Nota (opcional)</label><input type="text" id="workNote" data-i18n-ph="phNote" placeholder="Ej: 1 hora extra por retraso...">
+ <div class="row">
+  <button class="btn" onclick="saveWorkDay()" data-i18n="btnSaveDay">Guardar Horas</button>
+  <button class="btn secondary" onclick="calcHours()" data-i18n="btnCalcOnly">Solo Calcular</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><small data-i18n="stDay">Día actual</small><strong id="total">0h 00m</strong></div>
+  <div class="stat"><small data-i18n="stWithExtra">Con extra</small><strong id="withExtra">0h 00m</strong></div>
+  <div class="stat"><small data-i18n="stMonth">Total del mes</small><strong id="monthTotal">0h 00m</strong></div>
+ </div>
+ <div class="result" id="hoursOut" data-i18n="hoursEmpty">Introduce los datos y pulsa Guardar Horas.</div>
+
+ <div class="log-box">
+  <div class="log-head">
+   <h4 id="monthLabel">📋 Registros del mes</h4>
+   <input type="month" id="filterMonth" style="width:auto;padding:7px 10px;font-size:13px" onchange="renderLogs()">
+  </div>
+  <div class="row">
+   <button class="btn green" onclick="generateTableImage()" data-i18n="btnPhoto">📸 Tabla de Horas (Foto)</button>
+   <button class="btn secondary" onclick="shareWhatsAppText()" data-i18n="btnWaText">💬 Enviar Texto WhatsApp</button>
+  </div>
+  <div class="preview-wrap" id="photoPreview"></div>
+  <div class="log-list" id="logList" style="margin-top:12px"></div>
+  <button class="btn danger" style="width:100%;margin-top:14px" onclick="clearMonthLogs()" data-i18n="btnClearMonth">Borrar registros de este mes</button>
+ </div>
 </section>
-<footer>SIMO SMART BOX · PERSONAL TOOLS</footer>
+
+<!-- TRADUCCION -->
+<section class="section" id="translate">
+ <div class="section-head"><h3 data-i18n="secTr">🌍 Traducción Inteligente</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+ <label data-i18n="lblTrIn">Texto a traducir</label><textarea id="trIn" data-i18n-ph="phTr" placeholder="Escribe el texto aquí..."></textarea>
+ <div class="row">
+  <div><label data-i18n="lblFrom">De</label><select id="trFrom"><option value="auto">Auto</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
+  <div><label data-i18n="lblTo">A</label><select id="trTo"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select></div>
+ </div>
+ <button class="btn" onclick="translateText()" data-i18n="btnTr">Traducir</button>
+ <button class="btn secondary" onclick="copy('trOut')" data-i18n="btnCopy">Copiar</button>
+ <div class="result" id="trOut" data-i18n="trEmpty">La traducción aparecerá aquí.</div>
+</section>
+
+<!-- VOZ -->
+<section class="section" id="voice">
+ <div class="section-head"><h3 data-i18n="secVoice">🎙️ Voz a Texto</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+ <label data-i18n="lblVoiceLang">Idioma</label><select id="voiceLang"><option value="es-ES">Español</option><option value="ar-MA">العربية (المغرب)</option><option value="fr-FR">Français</option><option value="en-US">English</option></select>
+ <textarea id="voiceText" data-i18n-ph="phVoice" placeholder="Lo que digas aparecerá aquí..."></textarea>
+ <div class="row"><button class="btn" onclick="startVoice()" data-i18n="btnStartVoice">🎤 Empezar</button><button class="btn secondary" onclick="stopVoice()" data-i18n="btnStopVoice">Parar</button></div>
+ <button class="btn secondary" onclick="copy('voiceText')" data-i18n="btnCopy">Copiar</button>
+ <div class="hint" id="voiceHint" data-i18n="voiceHint">Requiere permiso de micrófono en Safari.</div>
+</section>
+
+<!-- SCAN -->
+<section class="section" id="scan">
+ <div class="section-head"><h3 data-i18n="secScan">📷 Leer Documentos</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+ <label data-i18n="lblPhoto">Elige una foto del documento</label><input id="photo" type="file" accept="image/*" capture="environment">
+ <button class="btn" onclick="readPhoto()" data-i18n="btnReadPhoto">Extraer Texto</button>
+ <div class="result" id="scanOut" data-i18n="scanEmpty">El texto extraído aparecerá aquí.</div>
+ <button class="btn secondary" onclick="copy('scanOut')" data-i18n="btnCopy">Copiar</button>
+</section>
+
+<footer>SIMO SMART BOX · CONTROL DE JORNADA CHARAFI</footer>
 </div>
+
 <script>
 const $=id=>document.getElementById(id);
-function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});}
-tick();setInterval(tick,30000);
-$('workDate').value=new Date().toISOString().slice(0,10);
-function show(id){$('home').style.display='none';document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-function home(){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));$('home').style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
-async function translateText(){
- const text=$('trIn').value.trim();if(!text){$('trOut').textContent='كتب النص أولا.';return;}
- $('trOut').textContent='جاري الترجمة...';
- try{let from=$('trFrom').value,to=$('trTo').value;if(from==='auto')from='es';
- const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+from+'|'+to;
- const r=await fetch(url);const j=await r.json();if(j.responseStatus!==200)throw Error('تعذر إتمام الترجمة');
- $('trOut').textContent=j.responseData.translatedText||'ما قدرناش نترجمو هاد النص.';
- }catch(e){$('trOut').textContent='وقع مشكل فالترجمة. تأكد من الإنترنت وحاول مرة أخرى.';}
+let currentLang=localStorage.getItem('simo_lang')||'es';
+
+const I18N={
+ es:{
+  appTitle:'Control y Herramientas',
+  appSub:'Todo lo que necesitas en un toque',
+  welcome:'Hola, bienvenido 👋',
+  heroDesc:'Herramientas prácticas para traducción, voz, documentos y control mensual de horas con imagen para WhatsApp.',
+  tileHours:'Control de Jornada',
+  tileHoursSub:'Registrar horas y guardar foto',
+  tileTr:'Traducción Inteligente',
+  tileTrSub:'Traducir textos entre idiomas',
+  tileVoice:'Voz a Texto',
+  tileVoiceSub:'Dictado por voz a texto',
+  tileScan:'Leer Documentos',
+  tileScanSub:'Foto a texto extraído',
+  secHours:'🕒 Control de Jornada',
+  back:'Volver',
+  lblDate:'Fecha',
+  lblStart:'Entrada',
+  lblEnd:'Salida',
+  lblBreak:'Descanso (min)',
+  lblExtra:'Horas Extra',
+  lblNote:'Nota (opcional)',
+  phNote:'Ej: 1 hora extra por retraso...',
+  btnSaveDay:'Guardar Horas',
+  btnCalcOnly:'Solo Calcular',
+  stDay:'Día actual',
+  stWithExtra:'Con extra',
+  stMonth:'Total del mes',
+  hoursEmpty:'Introduce los datos y pulsa Guardar Horas.',
+  btnPhoto:'📸 Tabla de Horas (Foto)',
+  btnWaText:'💬 Texto WhatsApp',
+  btnClearMonth:'Borrar registros de este mes',
+  secTr:'🌍 Traducción Inteligente',
+  lblTrIn:'Texto a traducir',
+  phTr:'Escribe el texto aquí...',
+  lblFrom:'De',
+  lblTo:'A',
+  btnTr:'Traducir',
+  btnCopy:'Copiar',
+  trEmpty:'La traducción aparecerá aquí.',
+  secVoice:'🎙️ Voz a Texto',
+  lblVoiceLang:'Idioma',
+  phVoice:'Lo que digas aparecerá aquí...',
+  btnStartVoice:'🎤 Empezar',
+  btnStopVoice:'Parar',
+  voiceHint:'Requiere permiso de micrófono en Safari.',
+  secScan:'📷 Leer Documentos',
+  lblPhoto:'Elige una foto del documento',
+  btnReadPhoto:'Extraer Texto',
+  scanEmpty:'El texto extraído aparecerá aquí.',
+  noRecords:'No hay registros en este mes.',
+  savedMsg:'✅ Día guardado correctamente.',
+  copiedMsg:'✅ Texto copiado.',
+  confirmDel:'¿Borrar este registro?',
+  confirmClearMonth:'¿Seguro que quieres borrar todos los registros de este mes?',
+  photoReady:'Imagen lista. Pulsa en "Guardar / Compartir Foto" para enviarla por WhatsApp:',
+  shareImgBtn:'📤 Compartir / Guardar Foto',
+  tblTitle:'CONTROL DE JORNADA · CHARAFI',
+  tblTotal:'TOTAL HORAS DEL MES',
+  tblDays:'DÍAS TRABAJADOS',
+  colDate:'FECHA',
+  colIn:'ENTRADA',
+  colOut:'SALIDA',
+  colTotal:'TOTAL',
+  colNote:'NOTA'
+ },
+ ar:{
+  appTitle:'صندوق الأدوات وساعات العمل',
+  appSub:'كلشي تحتاج بضغطة وحدة',
+  welcome:'مرحبا بيك 👋',
+  heroDesc:'أدوات عملية للترجمة، الصوت، قراءة الوثائق وحساب ساعات الشهر كامل فصورة وحدة لواتساب.',
+  tileHours:'ساعات الخدمة',
+  tileHoursSub:'تسجيل الساعات وصورة الشهر',
+  tileTr:'الترجمة الذكية',
+  tileTrSub:'ترجمة النصوص بين اللغات',
+  tileVoice:'الصوت إلى كتابة',
+  tileVoiceSub:'إملاء صوتي وتحويله لنص',
+  tileScan:'قراءة الوثائق',
+  tileScanSub:'استخراج النص من الصورة',
+  secHours:'🕒 تسجيل ساعات الخدمة',
+  back:'رجوع',
+  lblDate:'التاريخ',
+  lblStart:'ساعة الدخول',
+  lblEnd:'ساعة الخروج',
+  lblBreak:'الراحة (بالدقائق)',
+  lblExtra:'ساعات إضافية',
+  lblNote:'ملاحظة (اختياري)',
+  phNote:'مثال: ساعة إضافية بسبب التأخير...',
+  btnSaveDay:'حفظ الساعات',
+  btnCalcOnly:'حساب فقط',
+  stDay:'مجموع اليوم',
+  stWithExtra:'مع الإضافي',
+  stMonth:'مجموع الشهر',
+  hoursEmpty:'دخل المعلومات واضغط على حفظ الساعات.',
+  btnPhoto:'📸 صورة جدول الساعات',
+  btnWaText:'💬 إرسال نص واتساب',
+  btnClearMonth:'مسح سجلات هذا الشهر',
+  secTr:'🌍 الترجمة الذكية',
+  lblTrIn:'النص المراد ترجمته',
+  phTr:'اكتب النص هنا...',
+  lblFrom:'من',
+  lblTo:'إلى',
+  btnTr:'ترجم',
+  btnCopy:'نسخ',
+  trEmpty:'الترجمة غادي تبان هنا.',
+  secVoice:'🎙️ الصوت إلى كتابة',
+  lblVoiceLang:'اللغة',
+  phVoice:'الكلام اللي غادي تقول غادي يبان هنا...',
+  btnStartVoice:'🎤 ابدأ التسجيل',
+  btnStopVoice:'إيقاف',
+  voiceHint:'خاص السماح بالميكروفون فـ Safari.',
+  secScan:'📷 قراءة الوثائق',
+  lblPhoto:'اختار صورة الورقة أو الوثيقة',
+  btnReadPhoto:'استخراج النص',
+  scanEmpty:'النص المستخرج غادي يبان هنا.',
+  noRecords:'ما كاين حتى تسجيل فهاد الشهر.',
+  savedMsg:'✅ تم حفظ اليوم بنجاح.',
+  copiedMsg:'✅ تم نسخ النص.',
+  confirmDel:'واش بغيتي تمسح هاد النهار؟',
+  confirmClearMonth:'واش متأكد بغيتي تمسح جميع ساعات هاد الشهر؟',
+  photoReady:'الصورة واجدة! ضغط على الزر لتحت باش تحفظها أو تصيفطها فـ WhatsApp:',
+  shareImgBtn:'📤 مشاركة / حفظ الصورة لواتساب',
+  tblTitle:'CONTROL DE JORNADA · CHARAFI',
+  tblTotal:'مجموع ساعات الشهر',
+  tblDays:'أيام العمل',
+  colDate:'التاريخ',
+  colIn:'الدخول',
+  colOut:'الخروج',
+  colTotal:'المجموع',
+  colNote:'ملاحظة'
+ }
+};
+
+function setLang(lang){
+ currentLang=lang;
+ localStorage.setItem('simo_lang',lang);
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('btnES').classList.toggle('active',lang==='es');
+ $('btnAR').classList.toggle('active',lang==='ar');
+ const dict=I18N[lang];
+ document.querySelectorAll('[data-i18n]').forEach(el=>{
+  const k=el.getAttribute('data-i18n');
+  if(dict[k])el.textContent=dict[k];
+ });
+ document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+  const k=el.getAttribute('data-i18n-ph');
+  if(dict[k])el.placeholder=dict[k];
+ });
+ renderLogs();
 }
+
+function tick(){
+ const d=new Date();
+ $('clock').textContent=d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+}
+tick();setInterval(tick,30000);
+
+const todayISO=new Date().toISOString().slice(0,10);
+$('workDate').value=todayISO;
+$('filterMonth').value=todayISO.slice(0,7);
+
+function show(id){
+ $('home').style.display='none';
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ $(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function home(){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ $('home').style.display='grid';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function fmt(min){
+ const h=Math.floor(min/60),m=min%60;
+ return h+'h '+String(m).padStart(2,'0')+'m';
+}
+
+function formatPrettyDate(iso){
+ const [y,m,d]=iso.split('-').map(Number);
+ const dt=new Date(y,m-1,d);
+ const daysES=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+ const daysAR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+ const dayName=currentLang==='ar'?daysAR[dt.getDay()]:daysES[dt.getDay()];
+ return `${dayName} ${d}/${m}/${y}`;
+}
+
+function getWorkMinutes(){
+ const s=$('start').value,e=$('end').value;
+ if(!s||!e)return null;
+ const [sh,sm]=s.split(':').map(Number),[eh,em]=e.split(':').map(Number);
+ let a=sh*60+sm,b=eh*60+em;
+ if(b<a)b+=1440;
+ const brk=Math.max(0,Number($('breakM').value)||0);
+ const work=Math.max(0,b-a-brk);
+ const extraMin=Math.round(Math.max(0,Number($('extra').value)||0)*60);
+ return {s,e,brk,work,extraMin,all:work+extraMin};
+}
+
+function calcHours(){
+ const res=getWorkMinutes();
+ if(!res)return;
+ $('total').textContent=fmt(res.work);
+ $('withExtra').textContent=fmt(res.all);
+ const note=$('workNote').value.trim();
+ $('hoursOut').textContent=
+  `${formatPrettyDate($('workDate').value)}\n`+
+  `Entrada: ${res.s} | Salida: ${res.e}`+
+  (res.brk?` | Descanso: ${res.brk}m`:'')+
+  (res.extraMin?` | Extra: ${fmt(res.extraMin)}`:'')+
+  (note?`\nNota: ${note}`:'')+
+  `\nTotal: ${fmt(res.all)}`;
+}
+
+function getLogs(){
+ try{return JSON.parse(localStorage.getItem('charafi_hours_v1')||'[]');}
+ catch(e){return [];}
+}
+function setLogs(arr){
+ localStorage.setItem('charafi_hours_v1',JSON.stringify(arr));
+}
+
+function saveWorkDay(){
+ const res=getWorkMinutes();
+ if(!res)return;
+ calcHours();
+ const date=$('workDate').value||todayISO;
+ const note=$('workNote').value.trim();
+ const logs=getLogs();
+ const idx=logs.findIndex(x=>x.date===date);
+ const entry={date,s:res.s,e:res.e,brk:res.brk,extraMin:res.extraMin,all:res.all,note};
+ if(idx>=0)logs[idx]=entry; else logs.push(entry);
+ logs.sort((a,b)=>a.date.localeCompare(b.date));
+ setLogs(logs);
+ $('filterMonth').value=date.slice(0,7);
+ $('hoursOut').textContent=I18N[currentLang].savedMsg+'\n'+$('hoursOut').textContent;
+ renderLogs();
+}
+
+function deleteLog(date){
+ if(!confirm(I18N[currentLang].confirmDel))return;
+ const logs=getLogs().filter(x=>x.date!==date);
+ setLogs(logs);
+ renderLogs();
+}
+
+function clearMonthLogs(){
+ if(!confirm(I18N[currentLang].confirmClearMonth))return;
+ const ym=$('filterMonth').value;
+ const logs=getLogs().filter(x=>!x.date.startsWith(ym));
+ setLogs(logs);
+ $('photoPreview').innerHTML='';
+ renderLogs();
+}
+
+function renderLogs(){
+ const ym=$('filterMonth').value||todayISO.slice(0,7);
+ const logs=getLogs().filter(x=>x.date.startsWith(ym));
+ const totalMin=logs.reduce((acc,x)=>acc+(x.all||0),0);
+ $('monthTotal').textContent=fmt(totalMin);
+ $('monthLabel').textContent=(currentLang==='ar'?'📋 سجل الشهر: ':'📋 Registros: ')+ym+` (${logs.length})`;
+ const list=$('logList');
+ if(!logs.length){
+  list.innerHTML=`<div class="hint">${I18N[currentLang].noRecords}</div>`;
+  return;
+ }
+ list.innerHTML=logs.map(item=>`
+  <div class="log-item">
+   <div>
+    <strong>${formatPrettyDate(item.date)} — ${fmt(item.all)}</strong>
+    <span>Entrada: ${item.s} | Salida: ${item.e}${item.brk?' | Desc: '+item.brk+'m':''}${item.extraMin?' | Extra: '+fmt(item.extraMin):''}</span>
+    ${item.note?`<em>📝 ${escapeHtml(item.note)}</em>`:''}
+   </div>
+   <button class="del-btn" onclick="deleteLog('${item.date}')">✕</button>
+  </div>
+ `).join('');
+}
+
+function escapeHtml(str){
+ return str.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function shareWhatsAppText(){
+ const ym=$('filterMonth').value||todayISO.slice(0,7);
+ const logs=getLogs().filter(x=>x.date.startsWith(ym));
+ if(!logs.length){alert(I18N[currentLang].noRecords);return;}
+ const totalMin=logs.reduce((acc,x)=>acc+(x.all||0),0);
+ let txt=`*CONTROL DE JORNADA - CHARAFI*\nMes: ${ym}\nTotal: *${fmt(totalMin)}* (${logs.length} días)\n\n`;
+ logs.forEach(x=>{
+  txt+=`• ${formatPrettyDate(x.date)}\n  ${x.s} - ${x.e} => *${fmt(x.all)}*${x.note?' ('+x.note+')':''}\n`;
+ });
+ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+
+function generateTableImage(){
+ const ym=$('filterMonth').value||todayISO.slice(0,7);
+ const logs=getLogs().filter(x=>x.date.startsWith(ym));
+ if(!logs.length){alert(I18N[currentLang].noRecords);return;}
+ const totalMin=logs.reduce((acc,x)=>acc+(x.all||0),0);
+
+ const W=1080;
+ const headerH=250;
+ const colHeadH=64;
+ const rowH=78;
+ const footerH=90;
+ const H=headerH+colHeadH+(logs.length*rowH)+footerH;
+
+ const canvas=document.createElement('canvas');
+ canvas.width=W;
+ canvas.height=H;
+ const ctx=canvas.getContext('2d');
+
+ // Background
+ ctx.fillStyle='#090b10';
+ ctx.fillRect(0,0,W,H);
+
+ // Top gold card
+ roundRect(ctx,36,32,W-72,185,24,'#161b26','#665536',2);
+
+ ctx.fillStyle='#e4c477';
+ ctx.font='bold 24px -apple-system, Arial, sans-serif';
+ ctx.fillText('✦ CONTROL DE JORNADA · CHARAFI ✦',68,82);
+
+ ctx.fillStyle='#a5adba';
+ ctx.font='22px -apple-system, Arial, sans-serif';
+ ctx.fillText('MES / الشهر: '+ym+'   |   DÍAS: '+logs.length,68,125);
+
+ ctx.fillStyle='#f6dfa0';
+ ctx.font='bold 42px -apple-system, Arial, sans-serif';
+ ctx.fillText('TOTAL: '+fmt(totalMin),68,184);
+
+ // Table Header
+ const tableY=242;
+ roundRect(ctx,36,tableY,W-72,colHeadH,14,'#222836','#3a414e',1);
+ ctx.fillStyle='#f6dfa0';
+ ctx.font='bold 21px -apple-system, Arial, sans-serif';
+ ctx.fillText('FECHA',60,tableY+40);
+ ctx.fillText('ENTRADA',310,tableY+40);
+ ctx.fillText('SALIDA',465,tableY+40);
+ ctx.fillText('TOTAL',620,tableY+40);
+ ctx.fillText('NOTA',775,tableY+40);
+
+ // Rows
+ logs.forEach((item,i)=>{
+  const y=tableY+colHeadH+8+(i*rowH);
+  roundRect(ctx,36,y,W-72,rowH-8,12,i%2===0?'#121722':'#161c29','#272e3d',1);
+
+  ctx.fillStyle='#ffffff';
+  ctx.font='bold 21px -apple-system, Arial, sans-serif';
+  ctx.fillText(formatPrettyDate(item.date),60,y+43);
+
+  ctx.fillStyle='#cbd0d9';
+  ctx.font='21px -apple-system, Arial, sans-serif';
+  ctx.fillText(item.s,322,y+43);
+  ctx.fillText(item.e,475,y+43);
+
+  ctx.fillStyle='#69d6a0';
+  ctx.font='bold 22px -apple-system, Arial, sans-serif';
+  ctx.fillText(fmt(item.all),620,y+43);
+
+  ctx.fillStyle='#a5adba';
+  ctx.font='18px -apple-system, Arial, sans-serif';
+  const noteTxt=(item.note||'-').slice(0,22);
+  ctx.fillText(noteTxt,775,y+43);
+ });
+
+ // Footer
+ ctx.fillStyle='#6f7784';
+ ctx.font='19px -apple-system, Arial, sans-serif';
+ ctx.fillText('SIMO SMART BOX · GENERADO EL '+todayISO,60,H-32);
+
+ const dataUrl=canvas.toDataURL('image/png');
+ const wrap=$('photoPreview');
+ wrap.innerHTML=`
+  <div class="hint">${I18N[currentLang].photoReady}</div>
+  <img src="${dataUrl}" alt="Tabla de Horas">
+  <button class="btn green" style="width:100%" id="btnShareImg">${I18N[currentLang].shareImgBtn}</button>
+ `;
+
+ $('btnShareImg').onclick=async()=>{
+  try{
+   const blob=await (await fetch(dataUrl)).blob();
+   const file=new File([blob],`Jornada_CHARAFI_${ym}.png`,{type:'image/png'});
+   if(navigator.canShare && navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:`Jornada CHARAFI ${ym}`});
+    return;
+   }
+  }catch(e){}
+  const a=document.createElement('a');
+  a.href=dataUrl;
+  a.download=`Jornada_CHARAFI_${ym}.png`;
+  a.click();
+ };
+}
+
+function roundRect(ctx,x,y,w,h,r,fill,stroke,lw){
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);
+ ctx.arcTo(x+w,y,x+w,y+h,r);
+ ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);
+ ctx.arcTo(x,y,x+w,y,r);
+ ctx.closePath();
+ if(fill){ctx.fillStyle=fill;ctx.fill();}
+ if(stroke){ctx.lineWidth=lw||1;ctx.strokeStyle=stroke;ctx.stroke();}
+}
+
+async function translateText(){
+ const text=$('trIn').value.trim();
+ if(!text)return;
+ $('trOut').textContent='...';
+ try{
+  let from=$('trFrom').value,to=$('trTo').value;
+  if(from==='auto')from=(to==='ar'?'es':'ar');
+  const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+from+'|'+to;
+  const r=await fetch(url);const j=await r.json();
+  if(j.responseStatus!==200)throw Error();
+  $('trOut').textContent=j.responseData.translatedText||'';
+ }catch(e){$('trOut').textContent='Error de conexión / مشكل في الإنترنت';}
+}
+
 let recognition=null;
 function startVoice(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$('voiceHint').textContent='هاد المتصفح ما كيدعمش الإملاء الصوتي. جرّب زر الميكروفون ديال لوحة مفاتيح الآيفون.';return;}
- recognition=new SR();recognition.lang=$('voiceLang').value;recognition.continuous=true;recognition.interimResults=true;
- recognition.onresult=e=>{let final='';for(let i=0;i<e.results.length;i++)final+=e.results[i][0].transcript+(e.results[i].isFinal?' ':'');$('voiceText').value=final;};
- recognition.onerror=()=>{$('voiceHint').textContent='ما قدرناش نستعملو الميكروفون. تأكد من السماح للمتصفح.';};
- recognition.onend=()=>{$('voiceHint').textContent='توقف التسجيل.';};
- try{recognition.start();$('voiceHint').textContent='كنسمع ليك دابا...';}catch(e){$('voiceHint').textContent='التسجيل خدام أو المتصفح رفض الطلب.';}
+ if(!SR){$('voiceHint').textContent='Usa el micrófono del teclado del iPhone.';return;}
+ recognition=new SR();
+ recognition.lang=$('voiceLang').value;
+ recognition.continuous=true;
+ recognition.interimResults=true;
+ recognition.onresult=e=>{
+  let final='';
+  for(let i=0;i<e.results.length;i++)final+=e.results[i][0].transcript+(e.results[i].isFinal?' ':'');
+  $('voiceText').value=final;
+ };
+ try{recognition.start();}catch(e){}
 }
 function stopVoice(){if(recognition){recognition.stop();recognition=null;}}
+
 async function readPhoto(){
- const f=$('photo').files[0];if(!f){$('scanOut').textContent='اختار صورة أولا.';return;}
- $('scanOut').textContent='كنقرا الصورة... خليك شوية.';
+ const f=$('photo').files[0];
+ if(!f)return;
+ $('scanOut').textContent='...';
  try{
-  if(!window.Tesseract){await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});}
-  const worker=await Tesseract.createWorker('spa+eng+fra+ara',1,{logger:m=>{if(m.status==='recognizing text')$('scanOut').textContent='جاري استخراج النص: '+Math.round((m.progress||0)*100)+'%';}});
-  const result=await worker.recognize(f);$('scanOut').textContent=result.data.text||'ما بان حتى نص واضح فالصورة.';await worker.terminate();
- }catch(e){$('scanOut').textContent='تعذر قراءة الصورة. تأكد من الإنترنت وجرب صورة واضحة ومضوية مزيان.';}
+  if(!window.Tesseract){
+   await new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
+   });
+  }
+  const worker=await Tesseract.createWorker('spa+eng+fra+ara',1,{
+   logger:m=>{if(m.status==='recognizing text')$('scanOut').textContent=Math.round((m.progress||0)*100)+'%';}
+  });
+  const result=await worker.recognize(f);
+  $('scanOut').textContent=result.data.text||'-';
+  await worker.terminate();
+ }catch(e){$('scanOut').textContent='Error OCR';}
 }
-function fmt(min){let h=Math.floor(min/60),m=min%60;return h+'h '+String(m).padStart(2,'0')+'m';}
-function calcHours(){
- const s=$('start').value,e=$('end').value;if(!s||!e){$('hoursOut').textContent='دخل ساعة الدخول والخروج.';return;}
- let [sh,sm]=s.split(':').map(Number),[eh,em]=e.split(':').map(Number);
- let a=sh*60+sm,b=eh*60+em;if(b<a)b+=1440;
- let work=Math.max(0,b-a-Math.max(0,Number($('breakM').value)||0)),extra=Math.max(0,Number($('extra').value)||0),all=work+Math.round(extra*60);
- $('total').textContent=fmt(work);$('withExtra').textContent=fmt(all);
- $('hoursOut').textContent='Fecha: '+$('workDate').value+'\nEntrada: '+s+'\nSalida: '+e+'\nDescanso: '+($('breakM').value||0)+' min\nHoras trabajadas: '+fmt(work)+'\nHoras adicionales: '+fmt(Math.round(extra*60))+'\nTotal: '+fmt(all);
+
+function copy(id){
+ const t=$(id).value!==undefined?$(id).value:$(id).textContent;
+ navigator.clipboard?.writeText(t).then(()=>alert(I18N[currentLang].copiedMsg));
 }
-function resetHours(){$('start').value='09:00';$('end').value='18:00';$('breakM').value=0;$('extra').value=0;$('total').textContent='0h 00m';$('withExtra').textContent='0h 00m';$('hoursOut').textContent='دخل المعلومات واضغط على احسب.';}
-function copy(id){let t=$(id).value!==undefined?$(id).value:$(id).textContent;navigator.clipboard?.writeText(t).then(()=>alert('تنسخ النص بنجاح')).catch(()=>alert('حدد النص ونسخو يدوياً.'));}
+
+setLang(currentLang);
 </script>
-</body></html>
+</body>
+</html>
