@@ -95,6 +95,32 @@ body{
  white-space:nowrap;
 }
 
+/* Loading banner */
+.loader-bar{
+ display:none;
+ align-items:center;
+ gap:10px;
+ background:#181d2b;
+ border:1px solid #635234;
+ color:var(--gold2);
+ border-radius:14px;
+ padding:10px 14px;
+ margin-bottom:14px;
+ font-size:13px;
+ font-weight:700;
+}
+.loader-bar.show{display:flex}
+.spinner{
+ width:18px;
+ height:18px;
+ border:2.5px solid rgba(246,223,160,.25);
+ border-top-color:var(--gold2);
+ border-radius:50%;
+ animation:spin .75s linear infinite;
+ flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
 /* Hero */
 .hero{
  border:1px solid #635234;
@@ -190,6 +216,9 @@ body{
  font-weight:800;
 }
 .back{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
  background:#222936;
  border:1px solid #394252;
  color:#f0f2f5;
@@ -198,6 +227,12 @@ body{
  font-size:12.5px;
  font-weight:700;
  cursor:pointer;
+ flex-shrink:0;
+}
+.back-arrow{
+ color:var(--gold2);
+ font-size:14px;
+ line-height:1;
 }
 
 label{
@@ -425,6 +460,11 @@ footer{
  </div>
 </header>
 
+<div class="loader-bar" id="loaderBar">
+ <div class="spinner"></div>
+ <span id="loaderText">Cargando...</span>
+</div>
+
 <div class="hero">
  <small>WELCOME TO YOUR SMART SPACE</small>
  <h2 data-i18n="welcome">Hola, bienvenido 👋</h2>
@@ -455,7 +495,7 @@ footer{
  <div class="card">
   <div class="section-head">
    <h3 data-i18n="secHours">🕒 Control de Jornada</h3>
-   <button class="back" onclick="home()" data-i18n="back">Volver</button>
+   <button class="back" onclick="home()"><span class="back-arrow">←</span><span data-i18n="back">Volver</span></button>
   </div>
   <label data-i18n="lblDate">Fecha</label>
   <input type="date" id="workDate">
@@ -501,7 +541,7 @@ footer{
 <!-- TRADUCCION -->
 <section class="section" id="translate">
  <div class="card">
-  <div class="section-head"><h3 data-i18n="secTr">🌍 Traducción Inteligente</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+  <div class="section-head"><h3 data-i18n="secTr">🌍 Traducción Inteligente</h3><button class="back" onclick="home()"><span class="back-arrow">←</span><span data-i18n="back">Volver</span></button></div>
   <label data-i18n="lblTrIn">Texto a traducir</label><textarea id="trIn" data-i18n-ph="phTr" placeholder="Escribe el texto aquí..."></textarea>
   <div class="row">
    <div><label data-i18n="lblFrom">De</label><select id="trFrom"><option value="auto">Auto</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
@@ -516,7 +556,7 @@ footer{
 <!-- VOZ -->
 <section class="section" id="voice">
  <div class="card">
-  <div class="section-head"><h3 data-i18n="secVoice">🎙️ Voz a Texto</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+  <div class="section-head"><h3 data-i18n="secVoice">🎙️ Voz a Texto</h3><button class="back" onclick="home()"><span class="back-arrow">←</span><span data-i18n="back">Volver</span></button></div>
   <label data-i18n="lblVoiceLang">Idioma</label><select id="voiceLang"><option value="es-ES">Español</option><option value="ar-MA">العربية (المغرب)</option><option value="fr-FR">Français</option><option value="en-US">English</option></select>
   <textarea id="voiceText" data-i18n-ph="phVoice" placeholder="Lo que digas aparecerá aquí..."></textarea>
   <div class="row"><button class="btn" onclick="startVoice()" data-i18n="btnStartVoice">🎤 Empezar</button><button class="btn secondary" onclick="stopVoice()" data-i18n="btnStopVoice">Parar</button></div>
@@ -528,7 +568,7 @@ footer{
 <!-- SCAN -->
 <section class="section" id="scan">
  <div class="card">
-  <div class="section-head"><h3 data-i18n="secScan">📷 Leer Documentos</h3><button class="back" onclick="home()" data-i18n="back">Volver</button></div>
+  <div class="section-head"><h3 data-i18n="secScan">📷 Leer Documentos</h3><button class="back" onclick="home()"><span class="back-arrow">←</span><span data-i18n="back">Volver</span></button></div>
   <label data-i18n="lblPhoto">Elige una foto del documento</label><input id="photo" type="file" accept="image/*" capture="environment">
   <button class="btn" onclick="readPhoto()" data-i18n="btnReadPhoto">Extraer Texto</button>
   <div class="result" id="scanOut" data-i18n="scanEmpty">El texto extraído aparecerá aquí.</div>
@@ -600,6 +640,9 @@ const I18N={
   offLabel:'Día sin trabajo',
   offShort:'SIN TRABAJO',
   translatingNote:'⏳ Traduciendo nota...',
+  loadingDefault:'Cargando...',
+  loadingPhoto:'Generando imagen de tabla...',
+  loadingTr:'Traduciendo...',
   copiedMsg:'✅ Texto copiado.',
   confirmDel:'¿Borrar este registro?',
   confirmClearMonth:'¿Seguro que quieres borrar todos los registros de este mes?',
@@ -662,6 +705,9 @@ const I18N={
   offLabel:'يوم بلا خدمة',
   offShort:'بلا خدمة',
   translatingNote:'⏳ جاري ترجمة الملاحظة...',
+  loadingDefault:'جاري التحميل...',
+  loadingPhoto:'جاري إنشاء صورة الجدول...',
+  loadingTr:'جاري الترجمة...',
   copiedMsg:'✅ تم نسخ النص.',
   confirmDel:'واش بغيتي تمسح هاد النهار؟',
   confirmClearMonth:'واش متأكد بغيتي تمسح جميع ساعات هاد الشهر؟',
@@ -669,6 +715,17 @@ const I18N={
   shareImgBtn:'📤 مشاركة / حفظ الصورة لواتساب'
  }
 };
+
+function setLoading(showLoader, textKey){
+ const bar=$('loaderBar');
+ if(!bar)return;
+ if(showLoader){
+  $('loaderText').textContent=I18N[currentLang][textKey||'loadingDefault']||I18N[currentLang].loadingDefault;
+  bar.classList.add('show');
+ }else{
+  bar.classList.remove('show');
+ }
+}
 
 function hasArabic(text){
  return /[\u0600-\u06FF]/.test(text||'');
@@ -709,10 +766,14 @@ function getNoteForLang(item, lang){
 }
 
 async function setLang(lang){
+ setLoading(true,'loadingDefault');
  currentLang=lang;
  localStorage.setItem('simo_lang',lang);
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('.back-arrow').forEach(el=>{
+  el.textContent=lang==='ar'?'→':'←';
+ });
  $('btnES').classList.toggle('active',lang==='es');
  $('btnAR').classList.toggle('active',lang==='ar');
  const dict=I18N[lang];
@@ -753,6 +814,7 @@ async function setLang(lang){
  if($('photoPreview').innerHTML.trim()){
   generateTableImage();
  }
+ setLoading(false);
 }
 
 function tick(){
@@ -837,7 +899,10 @@ async function saveWorkDay(){
  const res=getWorkMinutes();
  if(!res)return;
  const rawNote=$('workNote').value.trim();
- if(rawNote)$('hoursOut').textContent=I18N[currentLang].translatingNote;
+ if(rawNote){
+  $('hoursOut').textContent=I18N[currentLang].translatingNote;
+  setLoading(true,'loadingTr');
+ }
 
  const trNote=await buildBilingualNote(rawNote);
  const displayNote=getNoteForLang(trNote,currentLang);
@@ -866,12 +931,16 @@ async function saveWorkDay(){
  $('filterMonth').value=date.slice(0,7);
  $('hoursOut').textContent=I18N[currentLang].savedMsg+'\n'+$('hoursOut').textContent;
  renderLogs();
+ setLoading(false);
 }
 
 async function saveOffDay(){
  const date=$('workDate').value||todayISO;
  const rawNote=$('workNote').value.trim();
- if(rawNote)$('hoursOut').textContent=I18N[currentLang].translatingNote;
+ if(rawNote){
+  $('hoursOut').textContent=I18N[currentLang].translatingNote;
+  setLoading(true,'loadingTr');
+ }
 
  const trNote=await buildBilingualNote(rawNote);
  const displayNote=getNoteForLang(trNote,currentLang);
@@ -904,6 +973,7 @@ async function saveOffDay(){
   `${formatPrettyDate(date)} — ${I18N[currentLang].offLabel}`+
   (displayNote?`\n${currentLang==='ar'?'ملاحظة':'Nota'}: ${displayNote}`:'');
  renderLogs();
+ setLoading(false);
 }
 
 function deleteLog(date){
@@ -987,6 +1057,7 @@ function generateTableImage(){
  const ym=$('filterMonth').value||todayISO.slice(0,7);
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
  if(!logs.length){alert(I18N[currentLang].noRecords);return;}
+ setLoading(true,'loadingPhoto');
  const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
  const workedCount=logs.filter(x=>!x.off).length;
  const isAR=currentLang==='ar';
@@ -1006,7 +1077,6 @@ function generateTableImage(){
  ctx.fillStyle='#090b10';
  ctx.fillRect(0,0,W,H);
 
- // Top card
  roundRect(ctx,36,28,W-72,182,22,'#151a26','#665536',2);
 
  ctx.fillStyle='#e4c477';
@@ -1021,7 +1091,6 @@ function generateTableImage(){
  ctx.font='bold 40px -apple-system, Arial, sans-serif';
  ctx.fillText((isAR?'المجموع: ':'TOTAL: ')+fmt(totalMin),66,178);
 
- // Table header
  const tableY=232;
  roundRect(ctx,36,tableY,W-72,colHeadH,14,'#202736','#384152',1);
  ctx.fillStyle='#f6dfa0';
@@ -1032,7 +1101,6 @@ function generateTableImage(){
  ctx.fillText(isAR?'المجموع':'TOTAL',565,tableY+38);
  ctx.fillText(isAR?'ملاحظة':'NOTA',715,tableY+38);
 
- // Rows
  logs.forEach((item,i)=>{
   const y=tableY+colHeadH+8+(i*rowH);
   roundRect(ctx,36,y,W-72,rowH-8,12,item.off?'#1a150d':(i%2===0?'#111622':'#161c2a'),item.off?'#694e27':'#262e3e',1);
@@ -1079,11 +1147,13 @@ function generateTableImage(){
  `;
 
  $('btnShareImg').onclick=async()=>{
+  setLoading(true,'loadingPhoto');
   try{
    const blob=await (await fetch(dataUrl)).blob();
    const file=new File([blob],`Jornada_CHARAFI_${ym}_${currentLang.toUpperCase()}.png`,{type:'image/png'});
    if(navigator.canShare && navigator.canShare({files:[file]})){
     await navigator.share({files:[file],title:`Jornada CHARAFI ${ym}`});
+    setLoading(false);
     return;
    }
   }catch(e){}
@@ -1091,7 +1161,9 @@ function generateTableImage(){
   a.href=dataUrl;
   a.download=`Jornada_CHARAFI_${ym}_${currentLang.toUpperCase()}.png`;
   a.click();
+  setLoading(false);
  };
+ setLoading(false);
 }
 
 function roundRect(ctx,x,y,w,h,r,fill,stroke,lw){
@@ -1110,12 +1182,14 @@ async function translateText(){
  const text=$('trIn').value.trim();
  if(!text)return;
  $('trOut').textContent='...';
+ setLoading(true,'loadingTr');
  try{
   let from=$('trFrom').value,to=$('trTo').value;
   if(from==='auto')from=hasArabic(text)?'ar':'es';
   const out=await translatePair(text,from,to);
   $('trOut').textContent=out||'';
  }catch(e){$('trOut').textContent='Error de conexión / مشكل في الإنترنت';}
+ setLoading(false);
 }
 
 let recognition=null;
@@ -1139,6 +1213,7 @@ async function readPhoto(){
  const f=$('photo').files[0];
  if(!f)return;
  $('scanOut').textContent='...';
+ setLoading(true,'loadingDefault');
  try{
   if(!window.Tesseract){
    await new Promise((resolve,reject)=>{
@@ -1154,6 +1229,7 @@ async function readPhoto(){
   $('scanOut').textContent=result.data.text||'-';
   await worker.terminate();
  }catch(e){$('scanOut').textContent='Error OCR';}
+ setLoading(false);
 }
 
 function copy(id){
