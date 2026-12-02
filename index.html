@@ -335,6 +335,44 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
  margin-top:5px;
 }
 
+.summary-box{
+ margin-top:14px;
+ background:#0b0f17;
+ border:1px solid #3b3322;
+ border-radius:16px;
+ padding:12px 13px;
+}
+.summary-title{
+ color:var(--gold2);
+ font-size:13px;
+ font-weight:800;
+ margin-bottom:10px;
+}
+.summary-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+}
+.sum-item{
+ background:#111723;
+ border:1px solid #262f40;
+ border-radius:12px;
+ padding:9px 10px;
+}
+.sum-item span{
+ display:block;
+ font-size:11px;
+ color:var(--muted);
+}
+.sum-item b{
+ display:block;
+ margin-top:4px;
+ font-size:14px;
+ color:#f5f7fa;
+}
+.sum-item b.extra-col{color:var(--green)}
+.sum-item b.off-col{color:var(--off)}
+
 .result{
  margin-top:12px;
  padding:12px 13px;
@@ -465,6 +503,7 @@ footer{
  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .tile{min-height:138px}
  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -550,6 +589,17 @@ footer{
    <div class="stat"><small data-i18n="stMonth">Total del mes</small><strong id="monthTotal">0h 00m</strong></div>
    <div class="stat"><small data-i18n="stPay">Estimado mes</small><strong id="monthPay">0.00 €</strong></div>
   </div>
+
+  <div class="summary-box">
+   <div class="summary-title" data-i18n="sumTitle">📊 Resumen Mensual</div>
+   <div class="summary-grid">
+    <div class="sum-item"><span data-i18n="sumReg">Horas normales</span><b id="sumRegular">0h 00m</b></div>
+    <div class="sum-item"><span data-i18n="sumExtra">Horas extras</span><b class="extra-col" id="sumExtraVal">0h 00m</b></div>
+    <div class="sum-item"><span data-i18n="sumWorkedDays">Días trabajados</span><b id="sumWorkedDaysVal">0</b></div>
+    <div class="sum-item"><span data-i18n="sumOffDays">Días sin trabajo</span><b class="off-col" id="sumOffDaysVal">0</b></div>
+   </div>
+  </div>
+
   <div class="result" id="hoursOut" data-i18n="hoursEmpty">Introduce los datos y pulsa Guardar Horas.</div>
  </div>
 
@@ -654,6 +704,11 @@ const I18N={
   stWithExtra:'Con extra',
   stMonth:'Total del mes',
   stPay:'Estimado mes',
+  sumTitle:'📊 Resumen Mensual',
+  sumReg:'Horas normales',
+  sumExtra:'Horas extras',
+  sumWorkedDays:'Días trabajados',
+  sumOffDays:'Días sin trabajo',
   hoursEmpty:'Introduce los datos y pulsa Guardar Horas.',
   editTip:'Pulsa en cualquier día de la lista para editarlo.',
   tapToEdit:'Toca para editar',
@@ -731,6 +786,11 @@ const I18N={
   stWithExtra:'مع الإضافي',
   stMonth:'مجموع الشهر',
   stPay:'المبلغ التقديري',
+  sumTitle:'📊 ملخص الشهر',
+  sumReg:'ساعات عادية',
+  sumExtra:'ساعات إضافية',
+  sumWorkedDays:'أيام العمل',
+  sumOffDays:'أيام بلا خدمة',
   hoursEmpty:'دخل المعلومات واضغط على حفظ الساعات.',
   editTip:'اضغط على أي نهار فالسجل باش تعدّلو مباشرة.',
   tapToEdit:'اضغط للتعديل',
@@ -777,6 +837,29 @@ const I18N={
   shareImgBtn:'📤 مشاركة / حفظ الصورة لواتساب'
  }
 };
+
+function getMonthStats(logs){
+ let regularMin=0, extraMin=0, workedDays=0, offDays=0;
+ logs.forEach(x=>{
+  if(x.off){
+   offDays++;
+  }else{
+   workedDays++;
+   const ex=Math.max(0,Number(x.extraMin)||0);
+   const tot=Math.max(0,Number(x.all)||0);
+   const reg=Math.max(0,tot-ex);
+   regularMin+=reg;
+   extraMin+=ex;
+  }
+ });
+ return {
+  regularMin,
+  extraMin,
+  totalMin:regularMin+extraMin,
+  workedDays,
+  offDays
+ };
+}
 
 function loadRateSettings(){
  $('hourlyRate').value=localStorage.getItem('simo_rate')||'0';
@@ -1226,11 +1309,14 @@ function importBackup(event){
 function renderLogs(){
  const ym=$('filterMonth').value||todayISO.slice(0,7);
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
- const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
- const workedCount=logs.filter(x=>!x.off).length;
- $('monthTotal').textContent=fmt(totalMin);
- $('monthPay').textContent=formatMoney(totalMin/60);
- $('monthLabel').textContent=(currentLang==='ar'?'📋 سجل الشهر: ':'📋 Registros: ')+ym+` (${workedCount} ${currentLang==='ar'?'أيام عمل':'días'})`;
+ const st=getMonthStats(logs);
+ $('monthTotal').textContent=fmt(st.totalMin);
+ $('monthPay').textContent=formatMoney(st.totalMin/60);
+ $('sumRegular').textContent=fmt(st.regularMin);
+ $('sumExtraVal').textContent=fmt(st.extraMin);
+ $('sumWorkedDaysVal').textContent=String(st.workedDays);
+ $('sumOffDaysVal').textContent=String(st.offDays);
+ $('monthLabel').textContent=(currentLang==='ar'?'📋 سجل الشهر: ':'📋 Registros: ')+ym+` (${st.workedDays} ${currentLang==='ar'?'أيام عمل':'días'})`;
  const list=$('logList');
  if(!logs.length){
   list.innerHTML=`<div class="hint">${I18N[currentLang].noRecords}</div>`;
@@ -1275,12 +1361,17 @@ function shareWhatsAppText(){
  const ym=$('filterMonth').value||todayISO.slice(0,7);
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
  if(!logs.length){alert(I18N[currentLang].noRecords);return;}
- const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
- const workedCount=logs.filter(x=>!x.off).length;
+ const st=getMonthStats(logs);
  const rate=Number(localStorage.getItem('simo_rate')||0);
- let txt=`*CONTROL DE JORNADA - CHARAFI*\n${currentLang==='ar'?'الشهر':'Mes'}: ${ym}\n${currentLang==='ar'?'المجموع':'Total'}: *${fmt(totalMin)}* (${workedCount} ${currentLang==='ar'?'أيام عمل':'días trabajados'})`;
+ const isAR=currentLang==='ar';
+ let txt=`*CONTROL DE JORNADA - CHARAFI*\n`+
+  `${isAR?'الشهر':'Mes'}: ${ym}\n`+
+  `${isAR?'ساعات عادية':'Horas normales'}: *${fmt(st.regularMin)}*\n`+
+  `${isAR?'ساعات إضافية':'Horas extras'}: *${fmt(st.extraMin)}*\n`+
+  `${isAR?'المجموع':'Total'}: *${fmt(st.totalMin)}*\n`+
+  `${isAR?'أيام العمل':'Días trabajados'}: *${st.workedDays}*  |  ${isAR?'أيام بلا خدمة':'Días sin trabajo'}: *${st.offDays}*`;
  if(rate>0){
-  txt+=`\n${currentLang==='ar'?'المبلغ التقديري':'Estimado'}: *${formatMoney(totalMin/60)}*`;
+  txt+=`\n${isAR?'المبلغ التقديري':'Estimado'}: *${formatMoney(st.totalMin/60)}*`;
  }
  txt+='\n\n';
  logs.forEach(x=>{
@@ -1299,13 +1390,12 @@ function generateTableImage(){
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
  if(!logs.length){alert(I18N[currentLang].noRecords);return;}
  setLoading(true,'loadingPhoto');
- const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
- const workedCount=logs.filter(x=>!x.off).length;
+ const st=getMonthStats(logs);
  const rate=Number(localStorage.getItem('simo_rate')||0);
  const isAR=currentLang==='ar';
 
  const W=1080;
- const headerH=240;
+ const headerH=250;
  const colHeadH=60;
  const rowH=76;
  const footerH=82;
@@ -1319,22 +1409,36 @@ function generateTableImage(){
  ctx.fillStyle='#090b10';
  ctx.fillRect(0,0,W,H);
 
- roundRect(ctx,36,28,W-72,182,22,'#151a26','#665536',2);
+ roundRect(ctx,36,28,W-72,192,22,'#151a26','#665536',2);
 
  ctx.fillStyle='#e4c477';
  ctx.font='bold 22px -apple-system, Arial, sans-serif';
- ctx.fillText('✦ CONTROL DE JORNADA · CHARAFI ✦',66,76);
+ ctx.fillText('✦ CONTROL DE JORNADA · CHARAFI ✦',66,72);
 
  ctx.fillStyle='#a5adba';
- ctx.font='21px -apple-system, Arial, sans-serif';
- ctx.fillText((isAR?'الشهر: ':'MES: ')+ym+'   ·   '+(isAR?'أيام العمل: ':'DÍAS: ')+workedCount,66,118);
+ ctx.font='20px -apple-system, Arial, sans-serif';
+ ctx.fillText(
+  (isAR?'الشهر: ':'MES: ')+ym+
+  '  ·  '+(isAR?'أيام العمل: ':'DÍAS: ')+st.workedDays+
+  '  ·  '+(isAR?'بلا خدمة: ':'OFF: ')+st.offDays,
+  66,112
+ );
+
+ ctx.fillStyle='#d2d7e0';
+ ctx.font='bold 21px -apple-system, Arial, sans-serif';
+ ctx.fillText(
+  (isAR?'عادية: ':'NORMALES: ')+fmt(st.regularMin)+
+  '   ·   '+
+  (isAR?'إضافية: ':'EXTRAS: ')+fmt(st.extraMin),
+  66,148
+ );
 
  ctx.fillStyle='#f6dfa0';
- ctx.font='bold 38px -apple-system, Arial, sans-serif';
- const summaryLine=(isAR?'المجموع: ':'TOTAL: ')+fmt(totalMin)+(rate>0?'   ·   '+formatMoney(totalMin/60):'');
- ctx.fillText(summaryLine,66,178);
+ ctx.font='bold 36px -apple-system, Arial, sans-serif';
+ const summaryLine=(isAR?'المجموع: ':'TOTAL: ')+fmt(st.totalMin)+(rate>0?'   ·   '+formatMoney(st.totalMin/60):'');
+ ctx.fillText(summaryLine,66,196);
 
- const tableY=232;
+ const tableY=242;
  roundRect(ctx,36,tableY,W-72,colHeadH,14,'#202736','#384152',1);
  ctx.fillStyle='#f6dfa0';
  ctx.font='bold 19px -apple-system, Arial, sans-serif';
