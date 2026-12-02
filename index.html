@@ -506,18 +506,6 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
  box-shadow:0 10px 24px rgba(0,0,0,.4);
 }
 
-.best-badge{
- display:inline-block;
- margin-top:8px;
- padding:5px 10px;
- border-radius:999px;
- background:rgba(105,214,160,.14);
- border:1px solid rgba(105,214,160,.45);
- color:var(--green);
- font-size:12px;
- font-weight:800;
-}
-
 footer{
  text-align:center;
  color:#6c7584;
@@ -581,7 +569,7 @@ footer{
  </button>
  <button class="tile" onclick="show('prices')">
   <div class="ico">💱</div>
-  <div><b data-i18n="tilePrices">Divisas y Precios</b><span data-i18n="tilePricesSub">Cambio rápido y comparar ofertas</span></div>
+  <div><b data-i18n="tilePrices">Divisas y Precios</b><span data-i18n="tilePricesSub">🇪🇺 EUR · 🇲🇦 MAD · 🇺🇸 USD y ofertas</span></div>
  </button>
 </div>
 
@@ -604,7 +592,7 @@ footer{
   </div>
   <div class="row">
    <div><label data-i18n="lblRate">Precio / Hora (opcional)</label><input type="number" id="hourlyRate" value="0" min="0" step="0.5" onchange="saveRateAndRefresh()"></div>
-   <div><label data-i18n="lblCurrency">Moneda</label><select id="currency" onchange="saveRateAndRefresh()"><option value="€">EUR (€)</option><option value="MAD">MAD</option><option value="$">USD ($)</option></select></div>
+   <div><label data-i18n="lblCurrency">Moneda</label><select id="currency" onchange="saveRateAndRefresh()"><option value="€">🇪🇺 EUR (€)</option><option value="MAD">🇲🇦 MAD</option><option value="$">🇺🇸 USD ($)</option></select></div>
   </div>
   <label data-i18n="lblNote">Nota (opcional)</label>
   <input type="text" id="workNote" data-i18n-ph="phNote" placeholder="Ej: 1 hora extra por retraso...">
@@ -710,29 +698,33 @@ footer{
    <div>
     <label data-i18n="lblFromCur">De moneda</label>
     <select id="fxFrom" onchange="calcCurrency()">
-     <option value="EUR">EUR (€)</option>
-     <option value="MAD">MAD</option>
-     <option value="USD">USD ($)</option>
+     <option value="EUR">🇪🇺 EUR (€)</option>
+     <option value="MAD">🇲🇦 MAD</option>
+     <option value="USD">🇺🇸 USD ($)</option>
     </select>
    </div>
   </div>
 
   <div class="row">
    <div>
-    <label data-i18n="lblRateEurMad">1 EUR = ? MAD</label>
+    <label data-i18n="lblRateEurMad">🇪🇺 1 EUR = ? 🇲🇦 MAD</label>
     <input type="number" id="rateEurMad" value="10.80" min="0.01" step="0.01" oninput="saveFxRates()">
    </div>
    <div>
-    <label data-i18n="lblRateEurUsd">1 EUR = ? USD</label>
+    <label data-i18n="lblRateEurUsd">🇪🇺 1 EUR = ? 🇺🇸 USD</label>
     <input type="number" id="rateEurUsd" value="1.08" min="0.01" step="0.01" oninput="saveFxRates()">
    </div>
   </div>
 
+  <div class="row">
+   <button class="btn secondary" type="button" onclick="retryCurrency()" data-i18n="btnRetryFx">🔄 إعادة المحاولة</button>
+  </div>
+
   <div class="stats">
-   <div class="stat"><small>EUR (€)</small><strong id="fxOutEur">100.00 €</strong></div>
-   <div class="stat"><small>MAD</small><strong id="fxOutMad">1080.00 MAD</strong></div>
-   <div class="stat"><small>USD ($)</small><strong id="fxOutUsd">108.00 $</strong></div>
-   <div class="stat"><small data-i18n="lblRateLabel">1 USD = ? MAD</small><strong id="fxUsdMad">10.00 MAD</strong></div>
+   <div class="stat"><small>🇪🇺 EUR (€)</small><strong id="fxOutEur">100.00 €</strong></div>
+   <div class="stat"><small>🇲🇦 MAD</small><strong id="fxOutMad">1080.00 MAD</strong></div>
+   <div class="stat"><small>🇺🇸 USD ($)</small><strong id="fxOutUsd">108.00 $</strong></div>
+   <div class="stat"><small data-i18n="lblRateLabel">🇺🇸 1 USD = ? 🇲🇦 MAD</small><strong id="fxUsdMad">10.00 MAD</strong></div>
   </div>
 
   <div class="hint" data-i18n="fxHint">أسعار الصرف قابلة للتعديل يدوياً وتُحفظ تلقائياً لتعمل حتى بدون إنترنت.</div>
@@ -762,6 +754,10 @@ footer{
     <label data-i18n="lblQtyB">كمية العرض 2 (كغ / لتر / قطعة)</label>
     <input type="number" id="cmpQtyB" value="2" min="0.0001" step="any" oninput="calcCompare()">
    </div>
+  </div>
+
+  <div class="row">
+   <button class="btn secondary" type="button" onclick="retryCompare()" data-i18n="btnRetryCmp">🔄 إعادة المحاولة</button>
   </div>
 
   <div class="result" id="cmpOut">-</div>
@@ -828,7 +824,7 @@ const I18N={
   tileScan:'Leer Documentos',
   tileScanSub:'Foto a texto extraído',
   tilePrices:'Divisas y Precios',
-  tilePricesSub:'Cambio rápido y comparar ofertas',
+  tilePricesSub:'🇪🇺 EUR · 🇲🇦 MAD · 🇺🇸 USD y ofertas',
   secHours:'🕒 Control de Jornada',
   back:'Volver',
   lblDate:'Fecha',
@@ -884,9 +880,10 @@ const I18N={
   secCurrency:'💱 Conversor de Divisas',
   lblAmount:'Cantidad',
   lblFromCur:'De moneda',
-  lblRateEurMad:'1 EUR = ? MAD',
-  lblRateEurUsd:'1 EUR = ? USD',
-  lblRateLabel:'1 USD = ? MAD',
+  lblRateEurMad:'🇪🇺 1 EUR = ? 🇲🇦 MAD',
+  lblRateEurUsd:'🇪🇺 1 EUR = ? 🇺🇸 USD',
+  lblRateLabel:'🇺🇸 1 USD = ? 🇲🇦 MAD',
+  btnRetryFx:'🔄 إعادة المحاولة (Reintentar)',
   fxHint:'Tipos de cambio editables y guardados automáticamente sin necesidad de internet.',
   secCompare:'⚖️ Comparador de Precios y Cantidad',
   cmpHint:'Compara dos opciones por precio unitario (kg, litro, unidad) para ver cuál sale más barata.',
@@ -894,6 +891,7 @@ const I18N={
   lblQtyA:'Cantidad Opción 1 (kg / L / ud)',
   lblPriceB:'Precio Opción 2',
   lblQtyB:'Cantidad Opción 2 (kg / L / ud)',
+  btnRetryCmp:'🔄 إعادة المحاولة (Reintentar)',
   noRecords:'No hay registros en este mes.',
   savedMsg:'✅ Día guardado correctamente.',
   offSavedMsg:'✅ Registrado como día sin trabajo.',
@@ -925,7 +923,7 @@ const I18N={
   tileScan:'قراءة الوثائق',
   tileScanSub:'استخراج النص من الصورة',
   tilePrices:'العملات والأسعار',
-  tilePricesSub:'تحويل سريع ومقارنة العروض',
+  tilePricesSub:'🇪🇺 أورو · 🇲🇦 درهم · 🇺🇸 دولار والعروض',
   secHours:'🕒 تسجيل ساعات الخدمة',
   back:'رجوع',
   lblDate:'التاريخ',
@@ -981,9 +979,10 @@ const I18N={
   secCurrency:'💱 محول العملات',
   lblAmount:'المبلغ',
   lblFromCur:'من عملة',
-  lblRateEurMad:'1 EUR = ? MAD',
-  lblRateEurUsd:'1 EUR = ? USD',
-  lblRateLabel:'1 USD = ? MAD',
+  lblRateEurMad:'🇪🇺 1 EUR = ? 🇲🇦 MAD',
+  lblRateEurUsd:'🇪🇺 1 EUR = ? 🇺🇸 USD',
+  lblRateLabel:'🇺🇸 1 USD = ? 🇲🇦 MAD',
+  btnRetryFx:'🔄 إعادة المحاولة',
   fxHint:'أسعار الصرف قابلة للتعديل يدوياً وتُحفظ تلقائياً لتعمل حتى بدون إنترنت.',
   secCompare:'⚖️ مقارنة الأثمنة والكمية',
   cmpHint:'قارن بين عرضين (مثلاً بالكيلو، اللتر، أو عدد القطع) لمعرفة الأرخص لكل وحدة.',
@@ -991,6 +990,7 @@ const I18N={
   lblQtyA:'كمية العرض 1 (كغ / لتر / قطعة)',
   lblPriceB:'ثمن العرض 2',
   lblQtyB:'كمية العرض 2 (كغ / لتر / قطعة)',
+  btnRetryCmp:'🔄 إعادة المحاولة',
   noRecords:'ما كاين حتى تسجيل فهاد الشهر.',
   savedMsg:'✅ تم حفظ اليوم وترجمة الملاحظة بنجاح.',
   offSavedMsg:'✅ تم تسجيل النهار كـ "يوم بلا خدمة".',
@@ -1046,6 +1046,12 @@ function calcCurrency(){
  $('fxUsdMad').textContent=usdMad.toFixed(2)+' MAD';
 }
 
+function retryCurrency(){
+ $('fxAmount').value='100';
+ $('fxFrom').value='EUR';
+ calcCurrency();
+}
+
 function calcCompare(){
  const pA=Math.max(0,Number($('cmpPriceA').value)||0);
  const qA=Math.max(0.0001,Number($('cmpQtyA').value)||1);
@@ -1073,6 +1079,14 @@ function calcCompare(){
    `Precio unitario (Opción 2): ${unitB.toFixed(2)}\n`+
    `Resultado: ${winner}`;
  }
+}
+
+function retryCompare(){
+ $('cmpPriceA').value='12';
+ $('cmpQtyA').value='1';
+ $('cmpPriceB').value='20';
+ $('cmpQtyB').value='2';
+ calcCompare();
 }
 
 function getMonthStats(logs){
