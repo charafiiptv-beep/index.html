@@ -60,7 +60,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .log-item{background:#0b1017;border:1px solid #303846;border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .log-item strong{color:var(--gold2);font-size:13px;display:block}
 .log-item span{color:#cbd0d9;font-size:12px;display:block;margin-top:3px}
-.log-item em{color:var(--muted);font-size:11px;font-style:normal;display:block;margin-top:3px}
+.log-item em{color:var(--muted);font-size:11px;font-style:normal;display:block;margin-top:4px}
 .del-btn{background:#3a2025;border:1px solid #63333b;color:#ffb4be;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer}
 .preview-wrap{margin-top:12px;text-align:center}
 .preview-wrap img{max-width:100%;border-radius:14px;border:1px solid #55482d;margin-top:8px}
@@ -228,19 +228,12 @@ const I18N={
   scanEmpty:'El texto extraído aparecerá aquí.',
   noRecords:'No hay registros en este mes.',
   savedMsg:'✅ Día guardado correctamente.',
+  translatingNote:'⏳ Traduciendo nota...',
   copiedMsg:'✅ Texto copiado.',
   confirmDel:'¿Borrar este registro?',
   confirmClearMonth:'¿Seguro que quieres borrar todos los registros de este mes?',
-  photoReady:'Imagen lista. Pulsa en "Guardar / Compartir Foto" para enviarla por WhatsApp:',
-  shareImgBtn:'📤 Compartir / Guardar Foto',
-  tblTitle:'CONTROL DE JORNADA · CHARAFI',
-  tblTotal:'TOTAL HORAS DEL MES',
-  tblDays:'DÍAS TRABAJADOS',
-  colDate:'FECHA',
-  colIn:'ENTRADA',
-  colOut:'SALIDA',
-  colTotal:'TOTAL',
-  colNote:'NOTA'
+  photoReady:'Imagen lista. Pulsa en "Compartir / Guardar Foto" para enviarla por WhatsApp:',
+  shareImgBtn:'📤 Compartir / Guardar Foto'
  },
  ar:{
   appTitle:'صندوق الأدوات وساعات العمل',
@@ -290,26 +283,57 @@ const I18N={
   secScan:'📷 قراءة الوثائق',
   lblPhoto:'اختار صورة الورقة أو الوثيقة',
   btnReadPhoto:'استخراج النص',
-  scanEmpty:'النص المستخرج غادي يبان هنا.',
+  scanEmpty:'النص المستخرج غادي تبان هنا.',
   noRecords:'ما كاين حتى تسجيل فهاد الشهر.',
-  savedMsg:'✅ تم حفظ اليوم بنجاح.',
+  savedMsg:'✅ تم حفظ اليوم وترجمة الملاحظة بنجاح.',
+  translatingNote:'⏳ جاري ترجمة الملاحظة...',
   copiedMsg:'✅ تم نسخ النص.',
   confirmDel:'واش بغيتي تمسح هاد النهار؟',
   confirmClearMonth:'واش متأكد بغيتي تمسح جميع ساعات هاد الشهر؟',
   photoReady:'الصورة واجدة! ضغط على الزر لتحت باش تحفظها أو تصيفطها فـ WhatsApp:',
-  shareImgBtn:'📤 مشاركة / حفظ الصورة لواتساب',
-  tblTitle:'CONTROL DE JORNADA · CHARAFI',
-  tblTotal:'مجموع ساعات الشهر',
-  tblDays:'أيام العمل',
-  colDate:'التاريخ',
-  colIn:'الدخول',
-  colOut:'الخروج',
-  colTotal:'المجموع',
-  colNote:'ملاحظة'
+  shareImgBtn:'📤 مشاركة / حفظ الصورة لواتساب'
  }
 };
 
-function setLang(lang){
+function hasArabic(text){
+ return /[\u0600-\u06FF]/.test(text||'');
+}
+
+async function translatePair(text, from, to){
+ const clean=(text||'').trim();
+ if(!clean)return '';
+ if(from===to)return clean;
+ try{
+  const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(clean)+'&langpair='+from+'|'+to;
+  const r=await fetch(url);
+  const j=await r.json();
+  const out=(j && j.responseData && j.responseData.translatedText) ? j.responseData.translatedText.trim() : '';
+  if(!out || /MYMEMORY WARNING/i.test(out))return clean;
+  return out;
+ }catch(e){
+  return clean;
+ }
+}
+
+async function buildBilingualNote(rawText){
+ const txt=(rawText||'').trim();
+ if(!txt)return {raw:'',es:'',ar:''};
+ if(hasArabic(txt)){
+  const es=await translatePair(txt,'ar','es');
+  return {raw:txt,es:es||txt,ar:txt};
+ }else{
+  const ar=await translatePair(txt,'es','ar');
+  return {raw:txt,es:txt,ar:ar||txt};
+ }
+}
+
+function getNoteForLang(item, lang){
+ if(!item)return '';
+ if(lang==='es')return item.noteES || item.note || item.noteAR || '';
+ return item.noteAR || item.note || item.noteES || '';
+}
+
+async function setLang(lang){
  currentLang=lang;
  localStorage.setItem('simo_lang',lang);
  document.documentElement.lang=lang;
@@ -325,7 +349,37 @@ function setLang(lang){
   const k=el.getAttribute('data-i18n-ph');
   if(dict[k])el.placeholder=dict[k];
  });
+
+ // Translate current input note if filled
+ const curNote=$('workNote').value.trim();
+ if(curNote){
+  if(lang==='es' && hasArabic(curNote)){
+   $('workNote').value=await translatePair(curNote,'ar','es');
+  }else if(lang==='ar' && !hasArabic(curNote)){
+   $('workNote').value=await translatePair(curNote,'es','ar');
+  }
+ }
+
+ // Ensure all saved logs have both ES and AR translations
+ const logs=getLogs();
+ let changed=false;
+ for(let i=0;i<logs.length;i++){
+  const base=logs[i].noteRaw || logs[i].noteES || logs[i].noteAR || logs[i].note || '';
+  if(base && (!logs[i].noteES || !logs[i].noteAR)){
+   const tr=await buildBilingualNote(base);
+   logs[i].noteRaw=tr.raw;
+   logs[i].noteES=tr.es;
+   logs[i].noteAR=tr.ar;
+   logs[i].note=getNoteForLang(logs[i],lang);
+   changed=true;
+  }
+ }
+ if(changed)setLogs(logs);
+
  renderLogs();
+ if($('photoPreview').innerHTML.trim()){
+  generateTableImage();
+ }
 }
 
 function tick(){
@@ -376,19 +430,26 @@ function getWorkMinutes(){
  return {s,e,brk,work,extraMin,all:work+extraMin};
 }
 
-function calcHours(){
+function calcHours(customNoteText){
  const res=getWorkMinutes();
  if(!res)return;
  $('total').textContent=fmt(res.work);
  $('withExtra').textContent=fmt(res.all);
- const note=$('workNote').value.trim();
+ const note=(customNoteText!==undefined?customNoteText:$('workNote').value).trim();
+ const lblIn=currentLang==='ar'?'الدخول':'Entrada';
+ const lblOut=currentLang==='ar'?'الخروج':'Salida';
+ const lblBrk=currentLang==='ar'?'الراحة':'Descanso';
+ const lblExt=currentLang==='ar'?'إضافي':'Extra';
+ const lblNt=currentLang==='ar'?'ملاحظة':'Nota';
+ const lblTot=currentLang==='ar'?'المجموع':'Total';
+
  $('hoursOut').textContent=
   `${formatPrettyDate($('workDate').value)}\n`+
-  `Entrada: ${res.s} | Salida: ${res.e}`+
-  (res.brk?` | Descanso: ${res.brk}m`:'')+
-  (res.extraMin?` | Extra: ${fmt(res.extraMin)}`:'')+
-  (note?`\nNota: ${note}`:'')+
-  `\nTotal: ${fmt(res.all)}`;
+  `${lblIn}: ${res.s} | ${lblOut}: ${res.e}`+
+  (res.brk?` | ${lblBrk}: ${res.brk}m`:'')+
+  (res.extraMin?` | ${lblExt}: ${fmt(res.extraMin)}`:'')+
+  (note?`\n${lblNt}: ${note}`:'')+
+  `\n${lblTot}: ${fmt(res.all)}`;
 }
 
 function getLogs(){
@@ -399,15 +460,32 @@ function setLogs(arr){
  localStorage.setItem('charafi_hours_v1',JSON.stringify(arr));
 }
 
-function saveWorkDay(){
+async function saveWorkDay(){
  const res=getWorkMinutes();
  if(!res)return;
- calcHours();
+ const rawNote=$('workNote').value.trim();
+ if(rawNote)$('hoursOut').textContent=I18N[currentLang].translatingNote;
+
+ const trNote=await buildBilingualNote(rawNote);
+ const displayNote=getNoteForLang(trNote,currentLang);
+ if(displayNote)$('workNote').value=displayNote;
+ calcHours(displayNote);
+
  const date=$('workDate').value||todayISO;
- const note=$('workNote').value.trim();
  const logs=getLogs();
  const idx=logs.findIndex(x=>x.date===date);
- const entry={date,s:res.s,e:res.e,brk:res.brk,extraMin:res.extraMin,all:res.all,note};
+ const entry={
+  date,
+  s:res.s,
+  e:res.e,
+  brk:res.brk,
+  extraMin:res.extraMin,
+  all:res.all,
+  noteRaw:trNote.raw,
+  noteES:trNote.es,
+  noteAR:trNote.ar,
+  note:displayNote
+ };
  if(idx>=0)logs[idx]=entry; else logs.push(entry);
  logs.sort((a,b)=>a.date.localeCompare(b.date));
  setLogs(logs);
@@ -443,16 +521,19 @@ function renderLogs(){
   list.innerHTML=`<div class="hint">${I18N[currentLang].noRecords}</div>`;
   return;
  }
- list.innerHTML=logs.map(item=>`
+ list.innerHTML=logs.map(item=>{
+  const nText=getNoteForLang(item,currentLang);
+  return `
   <div class="log-item">
    <div>
     <strong>${formatPrettyDate(item.date)} — ${fmt(item.all)}</strong>
-    <span>Entrada: ${item.s} | Salida: ${item.e}${item.brk?' | Desc: '+item.brk+'m':''}${item.extraMin?' | Extra: '+fmt(item.extraMin):''}</span>
-    ${item.note?`<em>📝 ${escapeHtml(item.note)}</em>`:''}
+    <span>${currentLang==='ar'?'الدخول':'Entrada'}: ${item.s} | ${currentLang==='ar'?'الخروج':'Salida'}: ${item.e}${item.brk?' | '+(currentLang==='ar'?'راحة':'Desc')+': '+item.brk+'m':''}${item.extraMin?' | '+(currentLang==='ar'?'إضافي':'Extra')+': '+fmt(item.extraMin):''}</span>
+    ${nText?`<em>📝 ${escapeHtml(nText)}</em>`:''}
    </div>
    <button class="del-btn" onclick="deleteLog('${item.date}')">✕</button>
   </div>
- `).join('');
+ `;
+ }).join('');
 }
 
 function escapeHtml(str){
@@ -464,9 +545,10 @@ function shareWhatsAppText(){
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
  if(!logs.length){alert(I18N[currentLang].noRecords);return;}
  const totalMin=logs.reduce((acc,x)=>acc+(x.all||0),0);
- let txt=`*CONTROL DE JORNADA - CHARAFI*\nMes: ${ym}\nTotal: *${fmt(totalMin)}* (${logs.length} días)\n\n`;
+ let txt=`*CONTROL DE JORNADA - CHARAFI*\n${currentLang==='ar'?'الشهر':'Mes'}: ${ym}\n${currentLang==='ar'?'المجموع':'Total'}: *${fmt(totalMin)}* (${logs.length} ${currentLang==='ar'?'أيام':'días'})\n\n`;
  logs.forEach(x=>{
-  txt+=`• ${formatPrettyDate(x.date)}\n  ${x.s} - ${x.e} => *${fmt(x.all)}*${x.note?' ('+x.note+')':''}\n`;
+  const nText=getNoteForLang(x,currentLang);
+  txt+=`• ${formatPrettyDate(x.date)}\n  ${x.s} - ${x.e} => *${fmt(x.all)}*${nText?' ('+nText+')':''}\n`;
  });
  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
 }
@@ -476,6 +558,7 @@ function generateTableImage(){
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
  if(!logs.length){alert(I18N[currentLang].noRecords);return;}
  const totalMin=logs.reduce((acc,x)=>acc+(x.all||0),0);
+ const isAR=currentLang==='ar';
 
  const W=1080;
  const headerH=250;
@@ -489,11 +572,9 @@ function generateTableImage(){
  canvas.height=H;
  const ctx=canvas.getContext('2d');
 
- // Background
  ctx.fillStyle='#090b10';
  ctx.fillRect(0,0,W,H);
 
- // Top gold card
  roundRect(ctx,36,32,W-72,185,24,'#161b26','#665536',2);
 
  ctx.fillStyle='#e4c477';
@@ -502,24 +583,22 @@ function generateTableImage(){
 
  ctx.fillStyle='#a5adba';
  ctx.font='22px -apple-system, Arial, sans-serif';
- ctx.fillText('MES / الشهر: '+ym+'   |   DÍAS: '+logs.length,68,125);
+ ctx.fillText((isAR?'الشهر: ':'MES: ')+ym+'   |   '+(isAR?'الأيام: ':'DÍAS: ')+logs.length,68,125);
 
  ctx.fillStyle='#f6dfa0';
  ctx.font='bold 42px -apple-system, Arial, sans-serif';
- ctx.fillText('TOTAL: '+fmt(totalMin),68,184);
+ ctx.fillText((isAR?'المجموع: ':'TOTAL: ')+fmt(totalMin),68,184);
 
- // Table Header
  const tableY=242;
  roundRect(ctx,36,tableY,W-72,colHeadH,14,'#222836','#3a414e',1);
  ctx.fillStyle='#f6dfa0';
- ctx.font='bold 21px -apple-system, Arial, sans-serif';
- ctx.fillText('FECHA',60,tableY+40);
- ctx.fillText('ENTRADA',310,tableY+40);
- ctx.fillText('SALIDA',465,tableY+40);
- ctx.fillText('TOTAL',620,tableY+40);
- ctx.fillText('NOTA',775,tableY+40);
+ ctx.font='bold 20px -apple-system, Arial, sans-serif';
+ ctx.fillText(isAR?'التاريخ':'FECHA',60,tableY+40);
+ ctx.fillText(isAR?'الدخول':'ENTRADA',310,tableY+40);
+ ctx.fillText(isAR?'الخروج':'SALIDA',465,tableY+40);
+ ctx.fillText(isAR?'المجموع':'TOTAL',620,tableY+40);
+ ctx.fillText(isAR?'ملاحظة':'NOTA',775,tableY+40);
 
- // Rows
  logs.forEach((item,i)=>{
   const y=tableY+colHeadH+8+(i*rowH);
   roundRect(ctx,36,y,W-72,rowH-8,12,i%2===0?'#121722':'#161c29','#272e3d',1);
@@ -539,14 +618,13 @@ function generateTableImage(){
 
   ctx.fillStyle='#a5adba';
   ctx.font='18px -apple-system, Arial, sans-serif';
-  const noteTxt=(item.note||'-').slice(0,22);
+  const noteTxt=(getNoteForLang(item,currentLang)||'-').slice(0,26);
   ctx.fillText(noteTxt,775,y+43);
  });
 
- // Footer
  ctx.fillStyle='#6f7784';
  ctx.font='19px -apple-system, Arial, sans-serif';
- ctx.fillText('SIMO SMART BOX · GENERADO EL '+todayISO,60,H-32);
+ ctx.fillText('SIMO SMART BOX · '+todayISO,60,H-32);
 
  const dataUrl=canvas.toDataURL('image/png');
  const wrap=$('photoPreview');
@@ -559,7 +637,7 @@ function generateTableImage(){
  $('btnShareImg').onclick=async()=>{
   try{
    const blob=await (await fetch(dataUrl)).blob();
-   const file=new File([blob],`Jornada_CHARAFI_${ym}.png`,{type:'image/png'});
+   const file=new File([blob],`Jornada_CHARAFI_${ym}_${currentLang.toUpperCase()}.png`,{type:'image/png'});
    if(navigator.canShare && navigator.canShare({files:[file]})){
     await navigator.share({files:[file],title:`Jornada CHARAFI ${ym}`});
     return;
@@ -567,7 +645,7 @@ function generateTableImage(){
   }catch(e){}
   const a=document.createElement('a');
   a.href=dataUrl;
-  a.download=`Jornada_CHARAFI_${ym}.png`;
+  a.download=`Jornada_CHARAFI_${ym}_${currentLang.toUpperCase()}.png`;
   a.click();
  };
 }
@@ -590,11 +668,9 @@ async function translateText(){
  $('trOut').textContent='...';
  try{
   let from=$('trFrom').value,to=$('trTo').value;
-  if(from==='auto')from=(to==='ar'?'es':'ar');
-  const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+from+'|'+to;
-  const r=await fetch(url);const j=await r.json();
-  if(j.responseStatus!==200)throw Error();
-  $('trOut').textContent=j.responseData.translatedText||'';
+  if(from==='auto')from=hasArabic(text)?'ar':'es';
+  const out=await translatePair(text,from,to);
+  $('trOut').textContent=out||'';
  }catch(e){$('trOut').textContent='Error de conexión / مشكل في الإنترنت';}
 }
 
