@@ -269,6 +269,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
  display:flex;
  gap:9px;
  flex-wrap:wrap;
+ align-items:flex-end;
 }
 .row>*{
  flex:1;
@@ -310,7 +311,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 
 .stats{
  display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:9px;
  margin-top:14px;
 }
@@ -463,9 +464,7 @@ footer{
 @media(min-width:540px){
  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .tile{min-height:138px}
-}
-@media(max-width:420px){
- .stats{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -533,6 +532,10 @@ footer{
    <div><label data-i18n="lblBreak">Descanso (min)</label><input type="number" id="breakM" value="0" min="0"></div>
    <div><label data-i18n="lblExtra">Horas Extra</label><input type="number" id="extra" value="0" min="0" step="0.25"></div>
   </div>
+  <div class="row">
+   <div><label data-i18n="lblRate">Precio / Hora (opcional)</label><input type="number" id="hourlyRate" value="0" min="0" step="0.5" onchange="saveRateAndRefresh()"></div>
+   <div><label data-i18n="lblCurrency">Moneda</label><select id="currency" onchange="saveRateAndRefresh()"><option value="€">EUR (€)</option><option value="MAD">MAD</option><option value="$">USD ($)</option></select></div>
+  </div>
   <label data-i18n="lblNote">Nota (opcional)</label>
   <input type="text" id="workNote" data-i18n-ph="phNote" placeholder="Ej: 1 hora extra por retraso...">
   <div class="row">
@@ -545,6 +548,7 @@ footer{
    <div class="stat"><small data-i18n="stDay">Día actual</small><strong id="total">0h 00m</strong></div>
    <div class="stat"><small data-i18n="stWithExtra">Con extra</small><strong id="withExtra">0h 00m</strong></div>
    <div class="stat"><small data-i18n="stMonth">Total del mes</small><strong id="monthTotal">0h 00m</strong></div>
+   <div class="stat"><small data-i18n="stPay">Estimado mes</small><strong id="monthPay">0.00 €</strong></div>
   </div>
   <div class="result" id="hoursOut" data-i18n="hoursEmpty">Introduce los datos y pulsa Guardar Horas.</div>
  </div>
@@ -559,6 +563,11 @@ footer{
    <button class="btn green" onclick="generateTableImage()" data-i18n="btnPhoto">📸 Tabla de Horas (Foto)</button>
    <button class="btn secondary" onclick="shareWhatsAppText()" data-i18n="btnWaText">💬 Enviar Texto WhatsApp</button>
   </div>
+  <div class="row">
+   <button class="btn secondary" onclick="exportBackup()" data-i18n="btnExport">💾 Guardar Copia JSON</button>
+   <button class="btn secondary" onclick="triggerImport()" data-i18n="btnImport">📥 Restaurar Copia</button>
+   <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
+  </div>
   <div class="preview-wrap" id="photoPreview"></div>
   <div class="log-list" id="logList"></div>
   <button class="btn danger" style="width:100%;margin-top:16px" onclick="clearMonthLogs()" data-i18n="btnClearMonth">Borrar registros de este mes</button>
@@ -572,6 +581,7 @@ footer{
   <label data-i18n="lblTrIn">Texto a traducir</label><textarea id="trIn" data-i18n-ph="phTr" placeholder="Escribe el texto aquí..."></textarea>
   <div class="row">
    <div><label data-i18n="lblFrom">De</label><select id="trFrom"><option value="auto">Auto</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
+   <div style="flex:0;min-width:auto"><button class="btn secondary" type="button" onclick="swapLangs()" title="Swap" style="margin-top:0;padding:11px 14px">⇄</button></div>
    <div><label data-i18n="lblTo">A</label><select id="trTo"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select></div>
   </div>
   <button class="btn" onclick="translateText()" data-i18n="btnTr">Traducir</button>
@@ -632,6 +642,8 @@ const I18N={
   lblEnd:'Salida',
   lblBreak:'Descanso (min)',
   lblExtra:'Horas Extra',
+  lblRate:'Precio / Hora (opcional)',
+  lblCurrency:'Moneda',
   lblNote:'Nota (opcional)',
   phNote:'Ej: 1 hora extra por retraso...',
   btnSaveDay:'Guardar Horas',
@@ -641,6 +653,7 @@ const I18N={
   stDay:'Día actual',
   stWithExtra:'Con extra',
   stMonth:'Total del mes',
+  stPay:'Estimado mes',
   hoursEmpty:'Introduce los datos y pulsa Guardar Horas.',
   editTip:'Pulsa en cualquier día de la lista para editarlo.',
   tapToEdit:'Toca para editar',
@@ -648,6 +661,8 @@ const I18N={
   updatedMsg:'✅ Día actualizado correctamente.',
   btnPhoto:'📸 Tabla de Horas (Foto)',
   btnWaText:'💬 Enviar Texto WhatsApp',
+  btnExport:'💾 Guardar Copia JSON',
+  btnImport:'📥 Restaurar Copia',
   btnClearMonth:'Borrar registros de este mes',
   secTr:'🌍 Traducción Inteligente',
   lblTrIn:'Texto a traducir',
@@ -677,6 +692,8 @@ const I18N={
   loadingPhoto:'Generando imagen de tabla...',
   loadingTr:'Traduciendo...',
   copiedMsg:'✅ Texto copiado.',
+  importedMsg:'✅ Copia restaurada correctamente.',
+  invalidBackup:'❌ Archivo JSON inválido.',
   confirmDel:'¿Borrar este registro?',
   confirmClearMonth:'¿Seguro que quieres borrar todos los registros de este mes?',
   photoReady:'Imagen lista. Pulsa en "Compartir / Guardar Foto" para enviarla por WhatsApp:',
@@ -702,6 +719,8 @@ const I18N={
   lblEnd:'ساعة الخروج',
   lblBreak:'الراحة (بالدقائق)',
   lblExtra:'ساعات إضافية',
+  lblRate:'الثمن / الساعة (اختياري)',
+  lblCurrency:'العملة',
   lblNote:'ملاحظة (اختياري)',
   phNote:'مثال: ساعة إضافية بسبب التأخير...',
   btnSaveDay:'حفظ الساعات',
@@ -711,6 +730,7 @@ const I18N={
   stDay:'مجموع اليوم',
   stWithExtra:'مع الإضافي',
   stMonth:'مجموع الشهر',
+  stPay:'المبلغ التقديري',
   hoursEmpty:'دخل المعلومات واضغط على حفظ الساعات.',
   editTip:'اضغط على أي نهار فالسجل باش تعدّلو مباشرة.',
   tapToEdit:'اضغط للتعديل',
@@ -718,6 +738,8 @@ const I18N={
   updatedMsg:'✅ تم تحديث اليوم بنجاح.',
   btnPhoto:'📸 صورة جدول الساعات',
   btnWaText:'💬 إرسال نص واتساب',
+  btnExport:'💾 حفظ نسخة JSON',
+  btnImport:'📥 استرجاع نسخة',
   btnClearMonth:'مسح سجلات هذا الشهر',
   secTr:'🌍 الترجمة الذكية',
   lblTrIn:'النص المراد ترجمته',
@@ -747,12 +769,33 @@ const I18N={
   loadingPhoto:'جاري إنشاء صورة الجدول...',
   loadingTr:'جاري الترجمة...',
   copiedMsg:'✅ تم نسخ النص.',
+  importedMsg:'✅ تم استرجاع النسخة الاحتياطية بنجاح.',
+  invalidBackup:'❌ ملف JSON غير صالح.',
   confirmDel:'واش بغيتي تمسح هاد النهار؟',
   confirmClearMonth:'واش متأكد بغيتي تمسح جميع ساعات هاد الشهر؟',
   photoReady:'الصورة واجدة! ضغط على الزر لتحت باش تحفظها أو تصيفطها فـ WhatsApp:',
   shareImgBtn:'📤 مشاركة / حفظ الصورة لواتساب'
  }
 };
+
+function loadRateSettings(){
+ $('hourlyRate').value=localStorage.getItem('simo_rate')||'0';
+ $('currency').value=localStorage.getItem('simo_curr')||'€';
+}
+function saveRateAndRefresh(){
+ localStorage.setItem('simo_rate',String(Math.max(0,Number($('hourlyRate').value)||0)));
+ localStorage.setItem('simo_curr',$('currency').value||'€');
+ renderLogs();
+ if($('photoPreview').innerHTML.trim()){
+  generateTableImage();
+ }
+}
+function formatMoney(hoursDecimal){
+ const rate=Math.max(0,Number(localStorage.getItem('simo_rate')||$('hourlyRate').value||0));
+ const curr=localStorage.getItem('simo_curr')||$('currency').value||'€';
+ const amount=(hoursDecimal*rate).toFixed(2);
+ return `${amount} ${curr}`;
+}
 
 function setLoading(showLoader, textKey){
  const bar=$('loaderBar');
@@ -806,20 +849,25 @@ async function translatePair(text, from, to){
  if(!clean)return '';
  if(from !== 'auto' && from === to)return clean;
 
- // 1) محاولة أولى عبر Google Translate (أكثر دقة وطبيعية)
  try{
   const gOut = await translateViaGoogle(clean, from, to);
-  if(gOut && gOut.toLowerCase() !== clean.toLowerCase()) return gOut;
   if(gOut) return gOut;
  }catch(e){}
 
- // 2) احتياط عبر MyMemory API
  try{
   const mOut = await translateViaMyMemory(clean, from, to);
   if(mOut) return mOut;
  }catch(e){}
 
  return clean;
+}
+
+function swapLangs(){
+ const f=$('trFrom'), t=$('trTo');
+ const prevFrom=f.value;
+ f.value = t.value;
+ t.value = prevFrom === 'auto' ? 'es' : prevFrom;
+ if($('trIn').value.trim()) translateText();
 }
 
 async function buildBilingualNote(rawText){
@@ -1130,12 +1178,58 @@ function clearMonthLogs(){
  renderLogs();
 }
 
+function exportBackup(){
+ const payload={
+  app:'SIMO_SMART_BOX',
+  exportedAt:new Date().toISOString(),
+  rate:Number(localStorage.getItem('simo_rate')||0),
+  currency:localStorage.getItem('simo_curr')||'€',
+  logs:getLogs()
+ };
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download=`SIMO_SMART_BOX_Backup_${todayISO}.json`;
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function triggerImport(){
+ $('importFile').value='';
+ $('importFile').click();
+}
+
+function importBackup(event){
+ const file=event.target.files && event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(reader.result);
+   const importedLogs=Array.isArray(parsed)?parsed:(Array.isArray(parsed.logs)?parsed.logs:null);
+   if(!importedLogs)throw new Error('Invalid');
+   setLogs(importedLogs);
+   if(parsed.rate!==undefined)localStorage.setItem('simo_rate',String(Math.max(0,Number(parsed.rate)||0)));
+   if(parsed.currency)localStorage.setItem('simo_curr',String(parsed.currency));
+   loadRateSettings();
+   updateSaveButtonLabel();
+   renderLogs();
+   alert(I18N[currentLang].importedMsg);
+  }catch(e){
+   alert(I18N[currentLang].invalidBackup);
+  }
+ };
+ reader.readAsText(file);
+}
+
 function renderLogs(){
  const ym=$('filterMonth').value||todayISO.slice(0,7);
  const logs=getLogs().filter(x=>x.date.startsWith(ym));
  const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
  const workedCount=logs.filter(x=>!x.off).length;
  $('monthTotal').textContent=fmt(totalMin);
+ $('monthPay').textContent=formatMoney(totalMin/60);
  $('monthLabel').textContent=(currentLang==='ar'?'📋 سجل الشهر: ':'📋 Registros: ')+ym+` (${workedCount} ${currentLang==='ar'?'أيام عمل':'días'})`;
  const list=$('logList');
  if(!logs.length){
@@ -1183,7 +1277,12 @@ function shareWhatsAppText(){
  if(!logs.length){alert(I18N[currentLang].noRecords);return;}
  const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
  const workedCount=logs.filter(x=>!x.off).length;
- let txt=`*CONTROL DE JORNADA - CHARAFI*\n${currentLang==='ar'?'الشهر':'Mes'}: ${ym}\n${currentLang==='ar'?'المجموع':'Total'}: *${fmt(totalMin)}* (${workedCount} ${currentLang==='ar'?'أيام عمل':'días trabajados'})\n\n`;
+ const rate=Number(localStorage.getItem('simo_rate')||0);
+ let txt=`*CONTROL DE JORNADA - CHARAFI*\n${currentLang==='ar'?'الشهر':'Mes'}: ${ym}\n${currentLang==='ar'?'المجموع':'Total'}: *${fmt(totalMin)}* (${workedCount} ${currentLang==='ar'?'أيام عمل':'días trabajados'})`;
+ if(rate>0){
+  txt+=`\n${currentLang==='ar'?'المبلغ التقديري':'Estimado'}: *${formatMoney(totalMin/60)}*`;
+ }
+ txt+='\n\n';
  logs.forEach(x=>{
   const nText=getNoteForLang(x,currentLang);
   if(x.off){
@@ -1202,6 +1301,7 @@ function generateTableImage(){
  setLoading(true,'loadingPhoto');
  const totalMin=logs.reduce((acc,x)=>acc+(x.off?0:(x.all||0)),0);
  const workedCount=logs.filter(x=>!x.off).length;
+ const rate=Number(localStorage.getItem('simo_rate')||0);
  const isAR=currentLang==='ar';
 
  const W=1080;
@@ -1230,8 +1330,9 @@ function generateTableImage(){
  ctx.fillText((isAR?'الشهر: ':'MES: ')+ym+'   ·   '+(isAR?'أيام العمل: ':'DÍAS: ')+workedCount,66,118);
 
  ctx.fillStyle='#f6dfa0';
- ctx.font='bold 40px -apple-system, Arial, sans-serif';
- ctx.fillText((isAR?'المجموع: ':'TOTAL: ')+fmt(totalMin),66,178);
+ ctx.font='bold 38px -apple-system, Arial, sans-serif';
+ const summaryLine=(isAR?'المجموع: ':'TOTAL: ')+fmt(totalMin)+(rate>0?'   ·   '+formatMoney(totalMin/60):'');
+ ctx.fillText(summaryLine,66,178);
 
  const tableY=232;
  roundRect(ctx,36,tableY,W-72,colHeadH,14,'#202736','#384152',1);
@@ -1379,6 +1480,7 @@ function copy(id){
  navigator.clipboard?.writeText(t).then(()=>alert(I18N[currentLang].copiedMsg));
 }
 
+loadRateSettings();
 setLang(currentLang);
 updateSaveButtonLabel();
 </script>
