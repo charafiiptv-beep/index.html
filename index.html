@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090b10">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SIMO SMART BOX">
+<link id="pwaManifest" rel="manifest">
 <title>SIMO SMART BOX</title>
 <style>
 :root{
@@ -21,7 +23,7 @@
  --off:#f0a85a;
  --danger:#e06c75;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
  margin:0;
  background:radial-gradient(ellipse at top,#1c2334 0,#090b10 56%);
@@ -29,6 +31,12 @@ body{
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
  min-height:100vh;
  padding:calc(12px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+ -webkit-user-select:none;
+ user-select:none;
+}
+input,textarea,select{
+ -webkit-user-select:text;
+ user-select:text;
 }
 .app{max-width:720px;margin:0 auto}
 
@@ -670,6 +678,22 @@ footer{
 const $=id=>document.getElementById(id);
 let currentLang=localStorage.getItem('simo_lang')||'es';
 let editingDate=null;
+
+(function setupManifest(){
+ try{
+  const manifest={
+   name:'SIMO SMART BOX',
+   short_name:'SIMO SMART BOX',
+   display:'standalone',
+   orientation:'portrait',
+   background_color:'#090b10',
+   theme_color:'#090b10',
+   start_url:'.'
+  };
+  const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
+  $('pwaManifest').setAttribute('href',URL.createObjectURL(blob));
+ }catch(e){}
+})();
 
 const I18N={
  es:{
