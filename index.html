@@ -378,10 +378,24 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
  justify-content:space-between;
  align-items:flex-start;
  gap:10px;
+ cursor:pointer;
+ transition:border-color .15s,background .15s;
+}
+.log-item:hover{
+ border-color:#594a2d;
+ background:#101622;
+}
+.log-item.editing{
+ border-color:var(--gold2);
+ background:#19160d;
 }
 .log-item.is-off{
  border-color:#694e27;
  background:#15120c;
+}
+.log-item.is-off.editing{
+ border-color:var(--gold2);
+ background:#1e190f;
 }
 .log-item strong{
  color:var(--gold2);
@@ -401,6 +415,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)}
  font-style:normal;
  display:block;
  margin-top:5px;
+}
+.log-item small.edit-tag{
+ color:var(--gold2);
+ font-size:11px;
+ font-weight:700;
+ display:inline-block;
+ margin-top:6px;
 }
 .del-btn{
  background:#381d22;
@@ -498,7 +519,7 @@ footer{
    <button class="back" onclick="home()"><span class="back-arrow">←</span><span data-i18n="back">Volver</span></button>
   </div>
   <label data-i18n="lblDate">Fecha</label>
-  <input type="date" id="workDate">
+  <input type="date" id="workDate" onchange="syncEditingState()">
   <div class="row">
    <div><label data-i18n="lblStart">Entrada</label><input type="time" id="start" value="09:00"></div>
    <div><label data-i18n="lblEnd">Salida</label><input type="time" id="end" value="18:00"></div>
@@ -510,7 +531,7 @@ footer{
   <label data-i18n="lblNote">Nota (opcional)</label>
   <input type="text" id="workNote" data-i18n-ph="phNote" placeholder="Ej: 1 hora extra por retraso...">
   <div class="row">
-   <button class="btn" onclick="saveWorkDay()" data-i18n="btnSaveDay">Guardar Horas</button>
+   <button class="btn" id="btnSaveMain" onclick="saveWorkDay()" data-i18n="btnSaveDay">Guardar Horas</button>
    <button class="btn off" onclick="saveOffDay()" data-i18n="btnOffDay">🚫 Día sin trabajo</button>
    <button class="btn secondary" onclick="calcHours()" data-i18n="btnCalcOnly">Solo Calcular</button>
   </div>
@@ -528,6 +549,7 @@ footer{
    <h4 id="monthLabel">📋 Registros del mes</h4>
    <input type="month" id="filterMonth" style="width:auto;padding:7px 11px;font-size:13px" onchange="renderLogs()">
   </div>
+  <div class="hint" data-i18n="editTip">اضغط على أي نهار فالسجل باش تعدّلو مباشرة.</div>
   <div class="row">
    <button class="btn green" onclick="generateTableImage()" data-i18n="btnPhoto">📸 Tabla de Horas (Foto)</button>
    <button class="btn secondary" onclick="shareWhatsAppText()" data-i18n="btnWaText">💬 Enviar Texto WhatsApp</button>
@@ -582,6 +604,7 @@ footer{
 <script>
 const $=id=>document.getElementById(id);
 let currentLang=localStorage.getItem('simo_lang')||'es';
+let editingDate=null;
 
 const I18N={
  es:{
@@ -607,12 +630,17 @@ const I18N={
   lblNote:'Nota (opcional)',
   phNote:'Ej: 1 hora extra por retraso...',
   btnSaveDay:'Guardar Horas',
+  btnUpdateDay:'Actualizar Día',
   btnOffDay:'🚫 Día sin trabajo',
   btnCalcOnly:'Solo Calcular',
   stDay:'Día actual',
   stWithExtra:'Con extra',
   stMonth:'Total del mes',
   hoursEmpty:'Introduce los datos y pulsa Guardar Horas.',
+  editTip:'Pulsa en cualquier día de la lista para editarlo.',
+  tapToEdit:'Toca para editar',
+  editingBanner:'✏️ Editando registro del día:',
+  updatedMsg:'✅ Día actualizado correctamente.',
   btnPhoto:'📸 Tabla de Horas (Foto)',
   btnWaText:'💬 Enviar Texto WhatsApp',
   btnClearMonth:'Borrar registros de este mes',
@@ -672,12 +700,17 @@ const I18N={
   lblNote:'ملاحظة (اختياري)',
   phNote:'مثال: ساعة إضافية بسبب التأخير...',
   btnSaveDay:'حفظ الساعات',
+  btnUpdateDay:'تحديث اليوم',
   btnOffDay:'🚫 يوم بلا خدمة',
   btnCalcOnly:'حساب فقط',
   stDay:'مجموع اليوم',
   stWithExtra:'مع الإضافي',
   stMonth:'مجموع الشهر',
   hoursEmpty:'دخل المعلومات واضغط على حفظ الساعات.',
+  editTip:'اضغط على أي نهار فالسجل باش تعدّلو مباشرة.',
+  tapToEdit:'اضغط للتعديل',
+  editingBanner:'✏️ جاري تعديل يوم:',
+  updatedMsg:'✅ تم تحديث اليوم بنجاح.',
   btnPhoto:'📸 صورة جدول الساعات',
   btnWaText:'💬 إرسال نص واتساب',
   btnClearMonth:'مسح سجلات هذا الشهر',
@@ -765,6 +798,55 @@ function getNoteForLang(item, lang){
  return item.noteAR || item.note || item.noteES || '';
 }
 
+function updateSaveButtonLabel(){
+ const btn=$('btnSaveMain');
+ if(!btn)return;
+ const exists=getLogs().some(x=>x.date===($('workDate').value||todayISO));
+ btn.textContent=exists ? I18N[currentLang].btnUpdateDay : I18N[currentLang].btnSaveDay;
+}
+
+function syncEditingState(){
+ const d=$('workDate').value||todayISO;
+ const exists=getLogs().some(x=>x.date===d);
+ editingDate=exists?d:null;
+ updateSaveButtonLabel();
+ renderLogs();
+}
+
+function editDay(date){
+ const item=getLogs().find(x=>x.date===date);
+ if(!item)return;
+ editingDate=date;
+ $('workDate').value=item.date;
+ if(item.off){
+  $('start').value='09:00';
+  $('end').value='18:00';
+  $('breakM').value=0;
+  $('extra').value=0;
+  $('total').textContent='0h 00m';
+  $('withExtra').textContent='0h 00m';
+ }else{
+  $('start').value=item.s||'09:00';
+  $('end').value=item.e||'18:00';
+  $('breakM').value=item.brk||0;
+  $('extra').value=(item.extraMin||0)/60;
+ }
+ const nText=getNoteForLang(item,currentLang);
+ $('workNote').value=nText;
+ updateSaveButtonLabel();
+ if(item.off){
+  $('hoursOut').textContent=
+   `${I18N[currentLang].editingBanner} ${formatPrettyDate(item.date)}\n`+
+   `${I18N[currentLang].offLabel}`+
+   (nText?`\n${currentLang==='ar'?'ملاحظة':'Nota'}: ${nText}`:'');
+ }else{
+  calcHours(nText);
+  $('hoursOut').textContent=`${I18N[currentLang].editingBanner} ${formatPrettyDate(item.date)}\n`+$('hoursOut').textContent;
+ }
+ renderLogs();
+ $('hours').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 async function setLang(lang){
  setLoading(true,'loadingDefault');
  currentLang=lang;
@@ -810,6 +892,7 @@ async function setLang(lang){
  }
  if(changed)setLogs(logs);
 
+ updateSaveButtonLabel();
  renderLogs();
  if($('photoPreview').innerHTML.trim()){
   generateTableImage();
@@ -912,6 +995,7 @@ async function saveWorkDay(){
  const date=$('workDate').value||todayISO;
  const logs=getLogs();
  const idx=logs.findIndex(x=>x.date===date);
+ const wasExisting=idx>=0;
  const entry={
   date,
   off:false,
@@ -925,11 +1009,14 @@ async function saveWorkDay(){
   noteAR:trNote.ar,
   note:displayNote
  };
- if(idx>=0)logs[idx]=entry; else logs.push(entry);
+ if(wasExisting)logs[idx]=entry; else logs.push(entry);
  logs.sort((a,b)=>a.date.localeCompare(b.date));
  setLogs(logs);
+ editingDate=date;
  $('filterMonth').value=date.slice(0,7);
- $('hoursOut').textContent=I18N[currentLang].savedMsg+'\n'+$('hoursOut').textContent;
+ const statusMsg=wasExisting?I18N[currentLang].updatedMsg:I18N[currentLang].savedMsg;
+ $('hoursOut').textContent=statusMsg+'\n'+$('hoursOut').textContent;
+ updateSaveButtonLabel();
  renderLogs();
  setLoading(false);
 }
@@ -950,6 +1037,7 @@ async function saveOffDay(){
 
  const logs=getLogs();
  const idx=logs.findIndex(x=>x.date===date);
+ const wasExisting=idx>=0;
  const entry={
   date,
   off:true,
@@ -963,23 +1051,29 @@ async function saveOffDay(){
   noteAR:trNote.ar,
   note:displayNote
  };
- if(idx>=0)logs[idx]=entry; else logs.push(entry);
+ if(wasExisting)logs[idx]=entry; else logs.push(entry);
  logs.sort((a,b)=>a.date.localeCompare(b.date));
  setLogs(logs);
+ editingDate=date;
  $('filterMonth').value=date.slice(0,7);
 
+ const statusMsg=wasExisting?I18N[currentLang].updatedMsg:I18N[currentLang].offSavedMsg;
  $('hoursOut').textContent=
-  `${I18N[currentLang].offSavedMsg}\n`+
+  `${statusMsg}\n`+
   `${formatPrettyDate(date)} — ${I18N[currentLang].offLabel}`+
   (displayNote?`\n${currentLang==='ar'?'ملاحظة':'Nota'}: ${displayNote}`:'');
+ updateSaveButtonLabel();
  renderLogs();
  setLoading(false);
 }
 
-function deleteLog(date){
+function deleteLog(event,date){
+ if(event)event.stopPropagation();
  if(!confirm(I18N[currentLang].confirmDel))return;
  const logs=getLogs().filter(x=>x.date!==date);
  setLogs(logs);
+ if(editingDate===date)editingDate=null;
+ updateSaveButtonLabel();
  renderLogs();
 }
 
@@ -988,7 +1082,9 @@ function clearMonthLogs(){
  const ym=$('filterMonth').value;
  const logs=getLogs().filter(x=>!x.date.startsWith(ym));
  setLogs(logs);
+ if(editingDate && editingDate.startsWith(ym))editingDate=null;
  $('photoPreview').innerHTML='';
+ updateSaveButtonLabel();
  renderLogs();
 }
 
@@ -1006,26 +1102,30 @@ function renderLogs(){
  }
  list.innerHTML=logs.map(item=>{
   const nText=getNoteForLang(item,currentLang);
+  const isEditing=editingDate===item.date;
+  const actionHint=isEditing?I18N[currentLang].editingBanner:I18N[currentLang].tapToEdit;
   if(item.off){
    return `
-   <div class="log-item is-off">
+   <div class="log-item is-off${isEditing?' editing':''}" onclick="editDay('${item.date}')">
     <div>
      <strong>${formatPrettyDate(item.date)} — ${I18N[currentLang].offLabel}</strong>
      <span>0h 00m</span>
      ${nText?`<em>📝 ${escapeHtml(nText)}</em>`:''}
+     <small class="edit-tag">${escapeHtml(actionHint)}</small>
     </div>
-    <button class="del-btn" onclick="deleteLog('${item.date}')">✕</button>
+    <button class="del-btn" onclick="deleteLog(event,'${item.date}')">✕</button>
    </div>
    `;
   }
   return `
-  <div class="log-item">
+  <div class="log-item${isEditing?' editing':''}" onclick="editDay('${item.date}')">
    <div>
     <strong>${formatPrettyDate(item.date)} — ${fmt(item.all)}</strong>
     <span>${currentLang==='ar'?'الدخول':'Entrada'}: ${item.s} | ${currentLang==='ar'?'الخروج':'Salida'}: ${item.e}${item.brk?' | '+(currentLang==='ar'?'راحة':'Desc')+': '+item.brk+'m':''}${item.extraMin?' | '+(currentLang==='ar'?'إضافي':'Extra')+': '+fmt(item.extraMin):''}</span>
     ${nText?`<em>📝 ${escapeHtml(nText)}</em>`:''}
+    <small class="edit-tag">${escapeHtml(actionHint)}</small>
    </div>
-   <button class="del-btn" onclick="deleteLog('${item.date}')">✕</button>
+   <button class="del-btn" onclick="deleteLog(event,'${item.date}')">✕</button>
   </div>
  `;
  }).join('');
@@ -1238,6 +1338,7 @@ function copy(id){
 }
 
 setLang(currentLang);
+updateSaveButtonLabel();
 </script>
 </body>
 </html>
